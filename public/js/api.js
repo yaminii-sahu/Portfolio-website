@@ -516,8 +516,10 @@
         "FastAPI",
         "PaddleOCR"
       ],
-      "liveUrl": "",
-      "demoUrl": "",
+      "homepage": "https://likhai-one.vercel.app/",
+      "liveUrl": "https://likhai-one.vercel.app/",
+      "demoUrl": "https://likhai-one.vercel.app/",
+      "hasLiveDemo": true,
       "githubUrl": "https://github.com/yaminii-sahu/LikhAI",
       "client": "AI EdTech & Document Digitization",
       "role": "Mobile & AI Engineer",
