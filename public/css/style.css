@@ -2641,5 +2641,116 @@ input[type="password"]::-ms-clear {
   pointer-events: none !important;
 }
 
+/* ==========================================================================
+   Project Skeleton Loading Cards & Gradient Fallbacks
+   ========================================================================== */
+.project-card-skeleton {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  pointer-events: none;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 0%,
+    var(--surface-hover, rgba(255,255,255,0.06)) 50%,
+    var(--surface-2) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.skeleton-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skeleton-line {
+  height: 14px;
+  border-radius: 6px;
+}
+
+.skeleton-line.short { width: 35%; height: 12px; }
+.skeleton-line.title { width: 75%; height: 22px; }
+.skeleton-line.text { width: 100%; height: 12px; }
+.skeleton-line.text-sub { width: 85%; height: 12px; }
+
+.skeleton-tags {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.skeleton-tag {
+  width: 60px;
+  height: 24px;
+  border-radius: 9999px;
+}
+
+.skeleton-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.skeleton-btn {
+  width: 100px;
+  height: 32px;
+  border-radius: 9999px;
+}
+
+/* Gradient Initial Fallback for Repos */
+.project-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.22) 0%, rgba(168, 85, 247, 0.26) 50%, rgba(236, 72, 153, 0.22) 100%);
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.project-img-placeholder-initials {
+  font-size: 2.6rem;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffffff, rgba(255,255,255,0.7));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 4px;
+}
+[data-theme="light"] .project-img-placeholder-initials {
+  background: linear-gradient(135deg, #4c1d95, #6d28d9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.project-img-placeholder-lang {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+
 
 

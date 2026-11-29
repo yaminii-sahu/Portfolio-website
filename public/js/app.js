@@ -14,6 +14,13 @@
 
   async function initPage() {
     if (!window.portfolioAPI) return;
+
+    // Show skeleton placeholders immediately in project grids while data loads
+    const homeGrid = document.getElementById('home-projects-grid');
+    if (homeGrid) homeGrid.innerHTML = renderProjectSkeletonCards(3);
+    const pageGrid = document.getElementById('projects-page-grid');
+    if (pageGrid) pageGrid.innerHTML = renderProjectSkeletonCards(6);
+
     const data = await window.portfolioAPI.getContent();
     window.portfolioData = data;
     if (window.Components && window.Components.applyLogoStyles) {
@@ -27,6 +34,21 @@
       }
     }
     renderPage(data);
+
+    // Also verify latest GitHub projects asynchronously from /api/projects
+    if (window.portfolioAPI.getProjects) {
+      window.portfolioAPI.getProjects().then(projRes => {
+        if (projRes.success && Array.isArray(projRes.projects) && projRes.projects.length > 0) {
+          const prevStr = JSON.stringify(data.projects || []);
+          const newStr = JSON.stringify(projRes.projects);
+          if (prevStr !== newStr) {
+            data.projects = projRes.projects;
+            window.portfolioData = data;
+            renderPage(data);
+          }
+        }
+      }).catch(() => {});
+    }
   }
 
   function renderPage(data) {
@@ -66,17 +88,76 @@
   }
 
   /* ==========================================================================
-     INTERACTIVE PROJECT CARDS & 3D PARALLAX SYSTEM
+     INTERACTIVE PROJECT CARDS, SKELETONS & GITHUB ASSETS
      ========================================================================== */
+  function getRepoInitials(name) {
+    if (!name) return 'YS';
+    const clean = String(name).replace(/[^a-zA-Z0-9]/g, ' ').trim();
+    const parts = clean.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+    return clean.slice(0, 2).toUpperCase() || 'YS';
+  }
+
+  function getProjectFallbackSvg(title, category) {
+    const initials = getRepoInitials(title);
+    const cat = (category || 'PROJECT').toUpperCase();
+    return `data:image/svg+xml;utf8,${encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="600" height="375" viewBox="0 0 600 375">
+        <defs>
+          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#312e81"/>
+            <stop offset="50%" stop-color="#4f46e5"/>
+            <stop offset="100%" stop-color="#9333ea"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="375" fill="url(#g)"/>
+        <text x="50%" y="46%" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="800" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" letter-spacing="2">${initials}</text>
+        <text x="50%" y="65%" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="rgba(255,255,255,0.75)" text-anchor="middle" dominant-baseline="middle" letter-spacing="3">${cat}</text>
+      </svg>
+    `)}`;
+  }
+
+  function renderProjectSkeletonCards(count = 3) {
+    return Array.from({ length: count }).map(() => `
+      <div class="project-card-skeleton">
+        <div class="skeleton-img skeleton-shimmer"></div>
+        <div class="skeleton-body">
+          <div class="skeleton-line short skeleton-shimmer"></div>
+          <div class="skeleton-line title skeleton-shimmer"></div>
+          <div class="skeleton-line text skeleton-shimmer"></div>
+          <div class="skeleton-line text-sub skeleton-shimmer"></div>
+          <div class="skeleton-tags">
+            <span class="skeleton-tag skeleton-shimmer"></span>
+            <span class="skeleton-tag skeleton-shimmer"></span>
+            <span class="skeleton-tag skeleton-shimmer"></span>
+          </div>
+          <div class="skeleton-footer">
+            <span class="skeleton-btn skeleton-shimmer"></span>
+            <span class="skeleton-btn skeleton-shimmer" style="width: 36px; border-radius: 50%;"></span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
   function renderInteractiveCardHtml(proj, idx, isDetailed = true, activeTag = '') {
     const projId = proj.id || `proj-${idx}`;
-    const liveLink = proj.liveUrl || proj.demoUrl || '';
-    const githubLink = proj.githubUrl || '';
-    const allTags = Array.isArray(proj.tags) ? proj.tags : [];
+    const liveLink = proj.liveUrl || proj.demoUrl || proj.homepage || '';
+    const githubLink = proj.githubUrl || proj.html_url || '';
+    const allTags = Array.isArray(proj.tags) ? proj.tags : (Array.isArray(proj.topics) ? proj.topics : []);
     const maxVisibleTags = 5;
     const hasExtraTags = allTags.length > maxVisibleTags;
     const visibleTags = hasExtraTags ? allTags.slice(0, maxVisibleTags) : allTags;
     const hiddenTags = hasExtraTags ? allTags.slice(maxVisibleTags) : [];
+
+    const categoryText = proj.category || proj.language || 'Web Apps';
+    const descText = proj.summary || proj.description || 'No description yet, add one in your GitHub repo or CMS.';
+    const fallbackSvg = getProjectFallbackSvg(proj.title || proj.repoName, categoryText);
+    const imgSrc = (proj.image && proj.image.trim())
+      ? proj.image
+      : (proj.repoName ? `https://opengraph.githubassets.com/1/yaminii-sahu/${encodeURIComponent(proj.repoName)}` : fallbackSvg);
 
     const tagsHtml = `
       <div class="tag-pills" data-project-tags="${escapeHtml(projId)}">
@@ -99,16 +180,16 @@
     `;
 
     return `
-      <article class="project-card reveal-fade-up" data-project-id="${escapeHtml(projId)}" data-category="${escapeHtml(proj.category || '')}">
+      <article class="project-card reveal-fade-up" data-project-id="${escapeHtml(projId)}" data-category="${escapeHtml(categoryText)}">
         <div class="project-card-glare"></div>
 
         <div class="project-img-box" data-quickview-id="${escapeHtml(projId)}" role="button" tabindex="0" aria-label="Open quick preview of ${escapeHtml(proj.title)}">
           <span class="project-card-badge">
             <span class="project-badge-dot"></span>
-            ${escapeHtml(proj.category || 'Engineering')}
+            ${escapeHtml(categoryText)}
           </span>
 
-          <img src="${proj.image || '/assets/project-1.svg'}" alt="${escapeHtml(proj.title)}" class="project-img" loading="lazy">
+          <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(proj.title)}" class="project-img" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">
 
           <div class="project-img-overlay">
             <span class="project-overlay-prompt">Quick Preview</span>
@@ -128,11 +209,11 @@
         </div>
 
         <div class="project-body">
-          <div class="project-category-tag">${escapeHtml(proj.category || 'Engineering')}</div>
+          <div class="project-category-tag">${escapeHtml(categoryText)}</div>
           <h3 class="project-title">
             <a href="/project?id=${escapeHtml(projId)}">${escapeHtml(proj.title)}</a>
           </h3>
-          <p class="project-desc">${escapeHtml(proj.summary || proj.description || '')}</p>
+          <p class="project-desc">${escapeHtml(descText)}</p>
 
           ${tagsHtml}
 
@@ -541,14 +622,82 @@
     }
 
     const projectsGrid = document.getElementById('home-projects-grid');
+    const homeFilterGroup = document.getElementById('home-project-filter-buttons');
+
     if (projectsGrid && Array.isArray(projects)) {
       const activeProjects = projects.filter(p => p.visible !== false);
-      const featured = activeProjects.filter(p => p.featured !== false).slice(0, 3);
-      projectsGrid.innerHTML = featured.map((proj, idx) => renderInteractiveCardHtml(proj, idx, false)).join('');
 
-      initProject3DTilt();
-      initProjectQuickView(projects);
-      initTagExpansion();
+      if (activeProjects.length === 0) {
+        projectsGrid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 50px 20px;">
+            <div style="font-size: 2.4rem; margin-bottom: 12px;">📂</div>
+            <h3 style="font-size: 1.2rem; margin-bottom: 8px; color: var(--text);">No public repositories found</h3>
+            <p style="font-size: 0.875rem; margin-bottom: 20px;">Whenever you create a new public repository on GitHub, it will appear here automatically.</p>
+            <a href="https://github.com/yaminii-sahu" target="_blank" rel="noopener noreferrer" class="btn-outline">View GitHub Profile &rarr;</a>
+          </div>
+        `;
+        if (homeFilterGroup) homeFilterGroup.style.display = 'none';
+        return;
+      }
+
+      let activeHomeCat = 'All';
+      const homeCategories = ['All', ...new Set(activeProjects.map(p => p.category).filter(Boolean))];
+
+      function renderHomeFilterButtons() {
+        if (!homeFilterGroup) return;
+        if (homeCategories.length <= 2) {
+          homeFilterGroup.style.display = 'none';
+          return;
+        }
+        homeFilterGroup.style.display = 'flex';
+        homeFilterGroup.innerHTML = homeCategories.map(cat => {
+          const count = cat === 'All' ? activeProjects.length : activeProjects.filter(p => p.category === cat).length;
+          return `
+            <button class="filter-btn ${cat === activeHomeCat ? 'active' : ''}" data-home-cat="${escapeHtml(cat)}">
+              ${escapeHtml(cat)} <span class="filter-badge-count">${count}</span>
+            </button>
+          `;
+        }).join('');
+
+        homeFilterGroup.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeHomeCat = btn.getAttribute('data-home-cat');
+            renderHomeFilterButtons();
+            renderHomeCards();
+          });
+        });
+      }
+
+      function renderHomeCards() {
+        let toShow = activeProjects;
+        if (activeHomeCat !== 'All') {
+          toShow = toShow.filter(p => p.category === activeHomeCat);
+        }
+
+        // Show featured first, or newest
+        const featured = toShow.filter(p => p.featured === true || p.pinned === true);
+        const others = toShow.filter(p => p.featured !== true && p.pinned !== true);
+        const combined = [...featured, ...others];
+        const displayLimit = activeHomeCat === 'All' ? 6 : combined.length;
+        const finalProjects = combined.slice(0, displayLimit);
+
+        if (finalProjects.length === 0) {
+          projectsGrid.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 40px 20px;">
+              <p style="font-size: 0.9rem;">No projects found in this category.</p>
+            </div>
+          `;
+          return;
+        }
+
+        projectsGrid.innerHTML = finalProjects.map((proj, idx) => renderInteractiveCardHtml(proj, idx, false)).join('');
+        initProject3DTilt();
+        initProjectQuickView(projects);
+        initTagExpansion();
+      }
+
+      renderHomeFilterButtons();
+      renderHomeCards();
     }
   }
 
@@ -799,7 +948,9 @@
       subtitleEl.textContent = projectsPage?.subtitle || data.projectsSubtitle || 'Real-world applications, reusable component architectures, and creative front-end experiments built with speed, accessibility, and precision.';
     }
 
-    const categories = projectCategories || ['All', 'Web Apps', 'Design Systems', 'Interaction'];
+    const visibleProjects = projects.filter(p => p.visible !== false);
+    const dynamicCategories = ['All', ...new Set(visibleProjects.map(p => p.category).filter(Boolean))];
+    const categories = dynamicCategories.length > 1 ? dynamicCategories : (projectCategories || ['All', 'Web Apps', 'Mobile Apps', 'Design Systems']);
     let activeCategory = 'All';
     let activeTag = '';
     let searchKeyword = '';
@@ -812,7 +963,6 @@
 
     function renderFilters() {
       if (!filterGroup) return;
-      const visibleProjects = projects.filter(p => p.visible !== false);
 
       filterGroup.innerHTML = categories.map(cat => {
         const count = cat === 'All' 
@@ -863,6 +1013,19 @@
     function renderCards() {
       if (!grid) return;
       const visibleProjects = projects.filter(p => p.visible !== false);
+
+      if (!visibleProjects.length) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 60px 20px;">
+            <div style="font-size: 2.8rem; margin-bottom: 14px;">📂</div>
+            <h3 style="font-size: 1.25rem; margin-bottom: 8px; color: var(--text);">No public repositories found</h3>
+            <p style="font-size: 0.9rem; max-width: 440px; margin: 0 auto 20px auto;">Whenever you create a new public repository on GitHub, it will appear here automatically.</p>
+            <a href="https://github.com/yaminii-sahu" target="_blank" rel="noopener noreferrer" class="btn-outline">Visit GitHub Profile &rarr;</a>
+          </div>
+        `;
+        return;
+      }
+
       let filtered = visibleProjects;
 
       // 1. Category filter

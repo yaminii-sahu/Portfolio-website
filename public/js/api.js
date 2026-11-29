@@ -848,6 +848,50 @@
     return { ok: response.ok, data };
   }
 
+  async function getProjects({ force = false } = {}) {
+    let endpoint = force ? '/api/projects?sync=true' : '/api/projects';
+    if (window.location.protocol === 'file:' || (window.location.port !== '3000' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')) {
+      endpoint = `http://localhost:3000${endpoint}`;
+    }
+
+    try {
+      const response = await fetch(endpoint);
+      const data = await response.json();
+      if (response.ok && data.success && Array.isArray(data.projects)) {
+        if (window.portfolioData) {
+          window.portfolioData.projects = data.projects;
+        }
+        return { success: true, projects: data.projects, stats: data.stats, cached: data.cached, lastUpdated: data.lastUpdated };
+      }
+      return { success: false, projects: [] };
+    } catch (err) {
+      console.warn('[API] Could not fetch /api/projects, falling back to cached content data:', err.message);
+      const content = await getContent();
+      return { success: true, projects: content.projects || [], offline: true };
+    }
+  }
+
+  async function syncProjects() {
+    let endpoint = '/api/projects/sync';
+    if (window.location.protocol === 'file:' || (window.location.port !== '3000' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')) {
+      endpoint = `http://localhost:3000${endpoint}`;
+    }
+
+    try {
+      const response = await fetch(endpoint, { method: 'POST' });
+      const data = await response.json();
+      if (response.ok && data.success && Array.isArray(data.projects)) {
+        if (window.portfolioData) {
+          window.portfolioData.projects = data.projects;
+        }
+        return { success: true, projects: data.projects, stats: data.stats, lastUpdated: data.lastUpdated };
+      }
+      return { success: false, error: data.error || 'Failed to sync' };
+    } catch (err) {
+      return { success: false, error: err.message };
+    }
+  }
+
   function setContent(data) {
     cachedContent = data;
     window.portfolioData = data;
@@ -859,6 +903,8 @@
 
   window.portfolioAPI = {
     getContent,
+    getProjects,
+    syncProjects,
     saveContent,
     resetContent,
     uploadFile,

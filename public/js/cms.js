@@ -78,7 +78,7 @@
       }
 
       const isAltY = e.altKey && (e.key === 'y' || e.key === 'Y' || e.code === 'KeyY');
-      if (isAltY) {
+      if (isAltY || e.key === '1') {
         e.preventDefault();
         await handleCMSTrigger();
       } else if (e.key === 'Escape') {
@@ -1927,19 +1927,45 @@
         </div>
       </div>
 
-      <!-- Projects & Case Studies Manager -->
-      <div class="cms-accordion active" id="acc-projects-list">
+      <!-- GitHub Auto-Sync Status & Live Controls -->
+      <div class="cms-accordion active" id="acc-github-sync">
         <div class="cms-accordion-header">
-          <span>💼 Projects &amp; Case Studies (${cmsDraft.projects?.length || 0})</span>
+          <span>🐙 GitHub Auto-Sync (@yaminii-sahu)</span>
           <span class="cms-accordion-arrow">&#9654;</span>
         </div>
         <div class="cms-accordion-body">
-          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">Add, reorder, duplicate, toggle visibility, and edit project details, thumbnails, and technology tags.</p>
+          <div style="background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 8px; padding: 12px; margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
+              <span style="font-size: 0.82rem; font-weight: 600; color: var(--text);">
+                Connected: <a href="https://github.com/yaminii-sahu" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">github.com/yaminii-sahu</a>
+              </span>
+              <span class="cms-live-badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">Live Sync Active</span>
+            </div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0 0 10px 0;">
+              Public repositories automatically appear on your portfolio. Edits made below override live GitHub fields and persist across syncs.
+            </p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" id="cms-sync-github-btn" class="cms-btn cms-btn-primary" style="font-size: 0.8rem; padding: 6px 14px;">
+                🔄 Sync from GitHub Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projects & Case Studies Manager -->
+      <div class="cms-accordion active" id="acc-projects-list">
+        <div class="cms-accordion-header">
+          <span>💼 Projects &amp; Repositories (${cmsDraft.projects?.length || 0})</span>
+          <span class="cms-accordion-arrow">&#9654;</span>
+        </div>
+        <div class="cms-accordion-body">
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">Customize thumbnails, descriptions, categories, or toggle visibility &amp; featured status for each project.</p>
           <div id="cms-projects-list">
             ${renderProjectsManager()}
           </div>
           <button type="button" id="cms-add-project-btn" class="cms-btn cms-btn-secondary cms-btn-block" style="margin-top: 10px;">
-            + Add New Project
+            + Add Manual Project (Not on GitHub)
           </button>
         </div>
       </div>
@@ -4468,8 +4494,9 @@
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <span style="font-weight: 700; font-size: 0.8rem; color: var(--accent); background: var(--surface-2, rgba(255,255,255,0.05)); padding: 2px 6px; border-radius: 4px;">#${index + 1}</span>
               <span class="proj-card-title-preview" style="font-weight: 600; font-size: 0.85rem; color: var(--text); max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeVal(proj.title || 'Untitled Project')}</span>
+              <span style="font-size: 0.68rem; padding: 2px 6px; border-radius: 4px; background: rgba(99, 102, 241, 0.15); color: #818cf8; font-weight: 600;">${proj.isGithub !== false && (proj.repoName || !proj.isManual) ? '🐙 GitHub' : '✏️ Manual'}</span>
               ${!isVisible ? `<span style="font-size: 0.68rem; padding: 2px 6px; border-radius: 4px; background: rgba(239, 68, 68, 0.15); color: #ef4444; font-weight: 600;">Hidden</span>` : ''}
-              ${isFeatured ? `<span style="font-size: 0.68rem; padding: 2px 6px; border-radius: 4px; background: rgba(16, 185, 129, 0.15); color: #10b981; font-weight: 600;">Featured</span>` : ''}
+              ${isFeatured ? `<span style="font-size: 0.68rem; padding: 2px 6px; border-radius: 4px; background: rgba(16, 185, 129, 0.15); color: #10b981; font-weight: 600;">Pinned / Featured</span>` : ''}
             </div>
 
             <div style="display: flex; gap: 4px; align-items: center;">
@@ -4756,32 +4783,63 @@
       });
     }
 
+    // Sync from GitHub Button
+    const syncBtn = document.getElementById('cms-sync-github-btn');
+    if (syncBtn) {
+      syncBtn.addEventListener('click', async () => {
+        syncBtn.disabled = true;
+        syncBtn.innerHTML = '<span>⏳ Syncing from GitHub...</span>';
+        try {
+          const res = await apiFetch('/api/projects/sync', { method: 'POST' });
+          const data = await res.json();
+          if (res.ok && data.success && Array.isArray(data.projects)) {
+            cmsDraft.projects = data.projects;
+            if (window.portfolioData) {
+              window.portfolioData.projects = data.projects;
+            }
+            refreshProjectsManager();
+            if (window.renderPortfolio) {
+              window.renderPortfolio(window.portfolioData);
+            }
+            showToast(`Synced ${data.projects.length} repositories from GitHub!`, 'success');
+          } else {
+            showToast(data.error || 'Failed to sync with GitHub', 'error');
+          }
+        } catch (err) {
+          showToast('Sync error: ' + err.message, 'error');
+        } finally {
+          syncBtn.disabled = false;
+          syncBtn.innerHTML = '🔄 Sync from GitHub Now';
+        }
+      });
+    }
+
     if (addBtn) {
       addBtn.addEventListener('click', () => {
-        const newId = `proj-${Date.now()}`;
-        cmsDraft.projects.push({
+        const newId = `manual-proj-${Date.now()}`;
+        cmsDraft.projects.unshift({
           id: newId,
-          title: 'New Showcase Project',
+          title: 'New Manual Project',
           category: 'Web Apps',
-          summary: 'A performant digital product engineered for speed, responsiveness, and clean component architecture.',
+          summary: 'A bespoke project crafted outside GitHub.',
           description: 'A comprehensive web application with modular component architecture, accessible UI, and modern styling.',
           image: '/assets/project-1.svg',
           gallery: ['/assets/project-1.svg'],
-          tags: ['React', 'CSS', 'JavaScript'],
-          liveUrl: 'https://example.com',
-          demoUrl: 'https://example.com',
+          tags: ['JavaScript', 'HTML5', 'CSS'],
+          liveUrl: '',
+          demoUrl: '',
           projectUrl: `/project?id=${newId}`,
-          githubUrl: 'https://github.com',
-          client: 'Client Studio',
-          role: 'Lead Developer',
-          year: '2024',
-          featured: true,
+          githubUrl: '',
+          client: '',
+          role: 'Developer & Designer',
+          year: new Date().getFullYear().toString(),
+          featured: false,
           visible: true,
-          challenges: 'Balancing rich interactivity with ultra-fast page load times.',
-          solution: 'Implemented pure vanilla DOM components with CSS variable theming.'
+          isManual: true,
+          isGithub: false
         });
         refreshProjectsManager();
-        showToast('New project added!', 'success');
+        showToast('New manual project added! Fill in details and click Save & Publish.', 'success');
       });
     }
   }

@@ -18,6 +18,7 @@ const uploadRoutes = require('./routes/upload');
 const contactRoutes = require('./routes/contact');
 const integrationsRoutes = require('./routes/integrations');
 const documentRoutes = require('./routes/document');
+const projectsRoutes = require('./routes/projects');
 
 const app = express();
 
@@ -84,6 +85,7 @@ app.use('/api/contact', contactRoutes);
 app.use('/api/messages', contactRoutes);
 app.use('/api/integrations', integrationsRoutes);
 app.use('/api/document', documentRoutes);
+app.use('/api/projects', projectsRoutes);
 
 // Direct /api/reset endpoint alias
 app.post('/api/reset', (req, res, next) => {

@@ -6,6 +6,7 @@
 const express = require('express');
 const router = express.Router();
 const { requireAuth } = require('../middleware/auth');
+const projectsService = require('../services/projectsService');
 const {
   CONTENT_FILE,
   DEFAULT_CONTENT_FILE,
@@ -43,11 +44,20 @@ function sanitizeValue(val) {
  * GET /api/content
  * Public endpoint: Returns the full content object minus the private messages array.
  */
-router.get('/', (req, res) => {
+router.get('/', async (req, res) => {
   try {
     const content = readJsonFile(CONTENT_FILE);
     // Explicitly exclude private contact messages from public output
     const { messages, ...publicContent } = content;
+
+    // Enrich with live/cached GitHub projects
+    try {
+      const projectsResult = await projectsService.getMergedProjects();
+      if (Array.isArray(projectsResult.projects) && projectsResult.projects.length > 0) {
+        publicContent.projects = projectsResult.projects;
+      }
+    } catch (_) {}
+
     return res.json(publicContent);
   } catch (err) {
     console.error('[Content Fetch Error]', err);
@@ -83,6 +93,7 @@ router.put('/', requireAuth, (req, res) => {
 
     // Atomically persist content
     writeJsonFile(CONTENT_FILE, sanitizedContent);
+    projectsService.clearCache();
 
     // Return the updated public content representation
     const { messages, ...publicResponse } = sanitizedContent;

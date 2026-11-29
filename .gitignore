@@ -24,6 +24,7 @@ server/data/integrations.json
 # Contains private visitor contact messages & active user content
 data/content.json
 data/messages.json
+data/projects-cache.json
 server/data/content.json
 server/data/messages.json
 
