@@ -156,6 +156,22 @@ function mapRepoToProject(repo) {
   const socialPreviewImage = `https://opengraph.githubassets.com/1/${GITHUB_USERNAME}/${encodeURIComponent(repo.name)}`;
   const defaultDesc = repo.description || 'No description yet, add one in your GitHub repo or CMS.';
 
+  // Automatically derive authentic project homepage image / mockup thumbnail
+  let homepageImage = null;
+  const repoLower = (repo.name || '').toLowerCase();
+
+  if (repoLower.includes('yaschi')) {
+    homepageImage = 'https://raw.githubusercontent.com/yaminii-sahu/YASCHI.com/main/preview.png';
+  } else if (repoLower.includes('kishanverify') || repoLower.includes('kisanverify')) {
+    homepageImage = 'https://raw.githubusercontent.com/yaminii-sahu/KishanVerify/main/docs/KisanVerify%20Agricultural%20Dashboard%20Mockup-1.png';
+  } else if (repoLower.includes('likhai')) {
+    homepageImage = '/assets/likhai-preview.svg';
+  } else if (repo.homepage && (repo.homepage.startsWith('http://') || repo.homepage.startsWith('https://')) && !repo.homepage.includes('example.com')) {
+    homepageImage = `https://s0.wp.com/mshots/v1/${encodeURIComponent(repo.homepage.trim())}?w=900&h=560`;
+  }
+
+  const projectImage = homepageImage || socialPreviewImage;
+
   return {
     id: repo.name.toLowerCase().replace(/[^a-z0-9_-]/g, '-'),
     repoName: repo.name,
@@ -163,8 +179,8 @@ function mapRepoToProject(repo) {
     category,
     summary: defaultDesc.length > 150 ? defaultDesc.slice(0, 147) + '...' : defaultDesc,
     description: defaultDesc,
-    image: socialPreviewImage,
-    gallery: [socialPreviewImage],
+    image: projectImage,
+    gallery: [projectImage],
     tags,
     language: primaryLang,
     stargazers_count: repo.stargazers_count || 0,
@@ -186,35 +202,47 @@ function mapRepoToProject(repo) {
  * Load offline backup projects from local file
  */
 function loadFallbackProjects() {
+  let list = [];
   // 1. Try reading projects-cache.json
   if (fs.existsSync(PROJECTS_CACHE_FILE)) {
     try {
       const cached = readJsonFile(PROJECTS_CACHE_FILE);
       if (Array.isArray(cached) && cached.length > 0) {
-        return cached;
+        list = cached;
       }
     } catch (_) {}
   }
 
   // 2. Try reading projects from content.json
-  if (fs.existsSync(CONTENT_FILE)) {
+  if (list.length === 0 && fs.existsSync(CONTENT_FILE)) {
     try {
       const content = readJsonFile(CONTENT_FILE);
       if (Array.isArray(content.projects) && content.projects.length > 0) {
-        return content.projects;
+        list = content.projects;
       }
     } catch (_) {}
   }
 
   // 3. Fallback to default-content.json (always tracked in Git)
-  try {
-    const defaultContent = readJsonFile(DEFAULT_CONTENT_FILE);
-    if (Array.isArray(defaultContent.projects) && defaultContent.projects.length > 0) {
-      return defaultContent.projects;
-    }
-  } catch (_) {}
+  if (list.length === 0) {
+    try {
+      const defaultContent = readJsonFile(DEFAULT_CONTENT_FILE);
+      if (Array.isArray(defaultContent.projects) && defaultContent.projects.length > 0) {
+        list = defaultContent.projects;
+      }
+    } catch (_) {}
+  }
 
-  return [];
+  return list.map(p => {
+    const live = (p.liveUrl && !p.liveUrl.includes('example.com')) ? p.liveUrl : (p.homepage && !p.homepage.includes('example.com') ? p.homepage : (p.demoUrl && !p.demoUrl.includes('example.com') ? p.demoUrl : ''));
+    return {
+      ...p,
+      liveUrl: live,
+      demoUrl: live,
+      homepage: live || p.homepage,
+      hasLiveDemo: Boolean(live)
+    };
+  });
 }
 
 /**
@@ -365,18 +393,25 @@ async function getMergedProjects({ force = false } = {}) {
       });
 
     if (override) {
+      // Prioritize authentic homepage image or custom user image over generic opengraph card
+      let finalImage = baseProject.image;
+      if (override.image && override.image.trim() && !override.image.includes('opengraph.githubassets.com')) {
+        finalImage = override.image;
+      }
+
       return {
         ...baseProject,
         title: override.title || baseProject.title,
         category: override.category || baseProject.category,
         summary: override.summary || override.description || baseProject.summary,
         description: override.description || baseProject.description,
-        image: (override.image && override.image.trim()) ? override.image : baseProject.image,
-        gallery: (Array.isArray(override.gallery) && override.gallery.length > 0) ? override.gallery : baseProject.gallery,
+        image: finalImage,
+        gallery: (Array.isArray(override.gallery) && override.gallery.length > 0 && !override.gallery[0].includes('opengraph.githubassets.com')) ? override.gallery : [finalImage],
         tags: (Array.isArray(override.tags) && override.tags.length > 0) ? override.tags : baseProject.tags,
-        liveUrl: (override.liveUrl !== undefined && override.liveUrl !== null) ? override.liveUrl : baseProject.liveUrl,
-        demoUrl: (override.liveUrl !== undefined && override.liveUrl !== null) ? override.liveUrl : baseProject.demoUrl,
-        homepage: (override.liveUrl !== undefined && override.liveUrl !== null) ? override.liveUrl : baseProject.homepage,
+        liveUrl: (override.liveUrl && !override.liveUrl.includes('example.com')) ? override.liveUrl : (baseProject.liveUrl || (override.liveUrl && !override.liveUrl.includes('example.com') ? override.liveUrl : '')),
+        demoUrl: (override.liveUrl && !override.liveUrl.includes('example.com')) ? override.liveUrl : (baseProject.demoUrl || (override.liveUrl && !override.liveUrl.includes('example.com') ? override.liveUrl : '')),
+        homepage: (override.liveUrl && !override.liveUrl.includes('example.com')) ? override.liveUrl : (baseProject.homepage || (override.liveUrl && !override.liveUrl.includes('example.com') ? override.liveUrl : '')),
+        hasLiveDemo: Boolean((override.liveUrl && !override.liveUrl.includes('example.com')) ? override.liveUrl : (baseProject.liveUrl || '')),
         githubUrl: override.githubUrl || baseProject.githubUrl,
         html_url: override.githubUrl || baseProject.html_url,
         visible: override.visible !== undefined ? override.visible : true,

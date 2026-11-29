@@ -2322,12 +2322,20 @@
         integrationsDraft = data.integrations;
       } else {
         integrationsDraft = {
+          github: { username: 'yaminii-sahu', token: '', status: 'unconfigured', message: '' },
+          vercelKv: { url: '', token: '', status: 'unconfigured', message: '' },
+          vercelBlob: { readWriteToken: '', status: 'unconfigured', message: '' },
+          smtp: { host: 'smtp.gmail.com', port: '587', user: '', pass: '', receiverEmail: '', status: 'unconfigured', message: '' },
           imgbb: { apiKey: '', autoUpload: false, status: 'unconfigured', message: '' },
           firebase: { projectId: '', apiKey: '', authDomain: '', databaseId: '(default)', serviceAccountJson: '', status: 'unconfigured', message: '' }
         };
       }
     } catch (e) {
       integrationsDraft = {
+        github: { username: 'yaminii-sahu', token: '', status: 'unconfigured', message: '' },
+        vercelKv: { url: '', token: '', status: 'unconfigured', message: '' },
+        vercelBlob: { readWriteToken: '', status: 'unconfigured', message: '' },
+        smtp: { host: 'smtp.gmail.com', port: '587', user: '', pass: '', receiverEmail: '', status: 'unconfigured', message: '' },
         imgbb: { apiKey: '', autoUpload: false, status: 'unconfigured', message: '' },
         firebase: { projectId: '', apiKey: '', authDomain: '', databaseId: '(default)', serviceAccountJson: '', status: 'unconfigured', message: '' }
       };
@@ -2350,9 +2358,17 @@
   }
 
   function renderIntegrationsHtml(data) {
+    const github = data.github || {};
+    const vercelKv = data.vercelKv || {};
+    const vercelBlob = data.vercelBlob || {};
+    const smtp = data.smtp || {};
     const imgbb = data.imgbb || {};
     const firebase = data.firebase || {};
 
+    const githubBadge = getStatusBadgeHtml(github.status, github.lastVerified);
+    const vercelKvBadge = getStatusBadgeHtml(vercelKv.status, vercelKv.lastVerified);
+    const vercelBlobBadge = getStatusBadgeHtml(vercelBlob.status, vercelBlob.lastVerified);
+    const smtpBadge = getStatusBadgeHtml(smtp.status, smtp.lastVerified);
     const imgbbBadge = getStatusBadgeHtml(imgbb.status, imgbb.lastVerified);
     const firebaseBadge = getStatusBadgeHtml(firebase.status, firebase.lastVerified);
 
@@ -2366,13 +2382,247 @@
               Cloud Services &amp; API Credentials
             </div>
             <p style="font-size: 0.8125rem; color: var(--text-muted); margin: 0; line-height: 1.45;">
-              Manage, configure, and verify API keys for ImgBB and Firebase Firestore. Credentials are stored securely on the backend server and protected against public leakage.
+              Manage, configure, and verify all active API keys and cloud services used by your portfolio. Credentials are encrypted on the backend server and never leaked into public client bundles.
             </p>
           </div>
         </div>
       </div>
 
-      <!-- 1. ImgBB Cloud Image Hosting -->
+      <!-- 1. GitHub REST API (Git API) -->
+      <div class="cms-integration-card" id="cms-card-github">
+        <div class="cms-integration-header">
+          <div class="cms-integration-brand">
+            <span class="cms-integration-icon">🐙</span>
+            <div>
+              <div class="cms-integration-name">GitHub REST API (Git API)</div>
+              <div class="cms-integration-desc">Syncs public repositories, commit metadata, live repo stats, and automatic project cards</div>
+            </div>
+          </div>
+          <div id="cms-github-status-badge">
+            ${githubBadge}
+          </div>
+        </div>
+
+        <div class="cms-integration-body">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;">
+            <div class="cms-input-group" style="margin-bottom: 0;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <label class="form-label" style="margin-bottom: 0;">GitHub Username</label>
+                <a href="https://github.com/${escapeVal(github.username || 'yaminii-sahu')}" target="_blank" rel="noopener noreferrer" class="cms-external-link">
+                  Open Profile ↗
+                </a>
+              </div>
+              <input type="text" class="cms-input" id="cms-github-username" placeholder="e.g. yaminii-sahu" value="${escapeVal(github.username || 'yaminii-sahu')}">
+              <div class="cms-input-help">Owner profile to fetch public repos and project cards from.</div>
+            </div>
+
+            <div class="cms-input-group" style="margin-bottom: 0;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <label class="form-label" style="margin-bottom: 0;">Personal Access Token (PAT)</label>
+                <a href="https://github.com/settings/tokens/new?description=Portfolio%20Projects%20API&scopes=public_repo" target="_blank" rel="noopener noreferrer" class="cms-external-link">
+                  Generate Token ↗
+                </a>
+              </div>
+              <div class="cms-input-password-wrapper">
+                <input type="password" class="cms-input" id="cms-github-token" placeholder="ghp_... or github_pat_..." value="${escapeVal(github.token)}">
+                <button type="button" class="cms-eye-btn" data-target="cms-github-token" title="Toggle Show/Hide" aria-label="Toggle Password Visibility">
+                  <span class="eye-icon">👁️</span>
+                </button>
+              </div>
+              <div class="cms-input-help">Raises rate limit from 60 to 5,000 requests/hour. (Classic token: <code>public_repo</code> or Fine-grained: read-only).</div>
+            </div>
+          </div>
+
+          <!-- Diagnostic Feedback Box -->
+          <div class="cms-feedback-box ${github.status === 'verified' ? 'success' : (github.status === 'invalid' ? 'error' : '')}" id="cms-github-feedback" style="${github.message ? 'display: block;' : 'display: none;'}">
+            <div class="cms-feedback-content">
+              <span class="cms-feedback-icon">${github.status === 'verified' ? '✅' : '❌'}</span>
+              <div class="cms-feedback-text" id="cms-github-feedback-text">${escapeHtml(github.message || '')}</div>
+            </div>
+            ${github.lastVerified ? `<div class="cms-feedback-time">Verified on: ${new Date(github.lastVerified).toLocaleString()}</div>` : ''}
+          </div>
+
+          <div class="cms-integration-actions">
+            <button type="button" class="cms-btn cms-btn-secondary" id="cms-verify-github-btn">
+              <span>⚡</span> <span>Verify Git API Connection &amp; Check Rate Limits</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Vercel KV / Upstash Redis Storage -->
+      <div class="cms-integration-card" id="cms-card-kv">
+        <div class="cms-integration-header">
+          <div class="cms-integration-brand">
+            <span class="cms-integration-icon">⚡</span>
+            <div>
+              <div class="cms-integration-name">Vercel KV / Upstash Redis Storage</div>
+              <div class="cms-integration-desc">Serverless persistent database for CMS edits, content changes, and fast low-latency cache</div>
+            </div>
+          </div>
+          <div id="cms-kv-status-badge">
+            ${vercelKvBadge}
+          </div>
+        </div>
+
+        <div class="cms-integration-body">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;">
+            <div class="cms-input-group" style="margin-bottom: 0;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <label class="form-label" style="margin-bottom: 0;">KV REST API URL</label>
+                <a href="https://vercel.com/docs/storage/vercel-kv" target="_blank" rel="noopener noreferrer" class="cms-external-link">
+                  Vercel KV Docs ↗
+                </a>
+              </div>
+              <input type="text" class="cms-input" id="cms-kv-url" placeholder="https://....upstash.io" value="${escapeVal(vercelKv.url)}">
+              <div class="cms-input-help">REST endpoint URL provided in Vercel Storage or Upstash Console.</div>
+            </div>
+
+            <div class="cms-input-group" style="margin-bottom: 0;">
+              <label class="form-label" style="margin-bottom: 6px;">KV REST API Token</label>
+              <div class="cms-input-password-wrapper">
+                <input type="password" class="cms-input" id="cms-kv-token" placeholder="AX..." value="${escapeVal(vercelKv.token)}">
+                <button type="button" class="cms-eye-btn" data-target="cms-kv-token" title="Toggle Show/Hide" aria-label="Toggle Password Visibility">
+                  <span class="eye-icon">👁️</span>
+                </button>
+              </div>
+              <div class="cms-input-help">Bearer read/write token for Vercel KV / Upstash Redis REST.</div>
+            </div>
+          </div>
+
+          <!-- Diagnostic Feedback Box -->
+          <div class="cms-feedback-box ${vercelKv.status === 'verified' ? 'success' : (vercelKv.status === 'invalid' ? 'error' : '')}" id="cms-kv-feedback" style="${vercelKv.message ? 'display: block;' : 'display: none;'}">
+            <div class="cms-feedback-content">
+              <span class="cms-feedback-icon">${vercelKv.status === 'verified' ? '✅' : '❌'}</span>
+              <div class="cms-feedback-text" id="cms-kv-feedback-text">${escapeHtml(vercelKv.message || '')}</div>
+            </div>
+            ${vercelKv.lastVerified ? `<div class="cms-feedback-time">Verified on: ${new Date(vercelKv.lastVerified).toLocaleString()}</div>` : ''}
+          </div>
+
+          <div class="cms-integration-actions">
+            <button type="button" class="cms-btn cms-btn-secondary" id="cms-verify-kv-btn">
+              <span>⚡</span> <span>Ping Vercel KV Database</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Vercel Blob Storage -->
+      <div class="cms-integration-card" id="cms-card-blob">
+        <div class="cms-integration-header">
+          <div class="cms-integration-brand">
+            <span class="cms-integration-icon">🗄️</span>
+            <div>
+              <div class="cms-integration-name">Vercel Blob Storage</div>
+              <div class="cms-integration-desc">Edge object store for direct image uploads, project banners, and document assets</div>
+            </div>
+          </div>
+          <div id="cms-blob-status-badge">
+            ${vercelBlobBadge}
+          </div>
+        </div>
+
+        <div class="cms-integration-body">
+          <div class="cms-input-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <label class="form-label" style="margin-bottom: 0;">Blob Read-Write Token</label>
+              <a href="https://vercel.com/docs/storage/vercel-blob" target="_blank" rel="noopener noreferrer" class="cms-external-link">
+                Vercel Blob Docs ↗
+              </a>
+            </div>
+            <div class="cms-input-password-wrapper">
+              <input type="password" class="cms-input" id="cms-blob-token" placeholder="vercel_blob_rw_..." value="${escapeVal(vercelBlob.readWriteToken)}">
+              <button type="button" class="cms-eye-btn" data-target="cms-blob-token" title="Toggle Show/Hide" aria-label="Toggle Password Visibility">
+                <span class="eye-icon">👁️</span>
+              </button>
+            </div>
+            <div class="cms-input-help">Starts with <code>vercel_blob_rw_</code>. Enables direct CDN uploads from the CMS media manager.</div>
+          </div>
+
+          <!-- Diagnostic Feedback Box -->
+          <div class="cms-feedback-box ${vercelBlob.status === 'verified' ? 'success' : (vercelBlob.status === 'invalid' ? 'error' : '')}" id="cms-blob-feedback" style="${vercelBlob.message ? 'display: block;' : 'display: none;'}">
+            <div class="cms-feedback-content">
+              <span class="cms-feedback-icon">${vercelBlob.status === 'verified' ? '✅' : '❌'}</span>
+              <div class="cms-feedback-text" id="cms-blob-feedback-text">${escapeHtml(vercelBlob.message || '')}</div>
+            </div>
+            ${vercelBlob.lastVerified ? `<div class="cms-feedback-time">Verified on: ${new Date(vercelBlob.lastVerified).toLocaleString()}</div>` : ''}
+          </div>
+
+          <div class="cms-integration-actions">
+            <button type="button" class="cms-btn cms-btn-secondary" id="cms-verify-blob-btn">
+              <span>⚡</span> <span>Validate Blob Token Format</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. SMTP Email Delivery -->
+      <div class="cms-integration-card" id="cms-card-smtp">
+        <div class="cms-integration-header">
+          <div class="cms-integration-brand">
+            <span class="cms-integration-icon">✉️</span>
+            <div>
+              <div class="cms-integration-name">SMTP Email Notifications</div>
+              <div class="cms-integration-desc">Automated email delivery pipeline when visitors submit inquiries via the Contact section</div>
+            </div>
+          </div>
+          <div id="cms-smtp-status-badge">
+            ${smtpBadge}
+          </div>
+        </div>
+
+        <div class="cms-integration-body">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+            <div class="cms-input-group" style="margin-bottom: 0;">
+              <label class="form-label">SMTP Host</label>
+              <input type="text" class="cms-input" id="cms-smtp-host" placeholder="smtp.gmail.com" value="${escapeVal(smtp.host || 'smtp.gmail.com')}">
+            </div>
+
+            <div class="cms-input-group" style="margin-bottom: 0;">
+              <label class="form-label">SMTP Port</label>
+              <input type="text" class="cms-input" id="cms-smtp-port" placeholder="587 or 465" value="${escapeVal(smtp.port || '587')}">
+            </div>
+
+            <div class="cms-input-group" style="margin-bottom: 0;">
+              <label class="form-label">SMTP User / Username</label>
+              <input type="email" class="cms-input" id="cms-smtp-user" placeholder="your-email@gmail.com" value="${escapeVal(smtp.user)}">
+            </div>
+
+            <div class="cms-input-group" style="margin-bottom: 0;">
+              <label class="form-label">SMTP Pass / App Password</label>
+              <div class="cms-input-password-wrapper">
+                <input type="password" class="cms-input" id="cms-smtp-pass" placeholder="16-character App Password" value="${escapeVal(smtp.pass)}">
+                <button type="button" class="cms-eye-btn" data-target="cms-smtp-pass" title="Toggle Show/Hide" aria-label="Toggle Password Visibility">
+                  <span class="eye-icon">👁️</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cms-input-group" style="margin-top: 14px; margin-bottom: 0;">
+            <label class="form-label">Receiver Email (Where Inquiries are Sent)</label>
+            <input type="email" class="cms-input" id="cms-smtp-receiver" placeholder="your-personal-email@domain.com" value="${escapeVal(smtp.receiverEmail)}">
+            <div class="cms-input-help">The inbox that will receive portfolio contact form submissions.</div>
+          </div>
+
+          <!-- Diagnostic Feedback Box -->
+          <div class="cms-feedback-box ${smtp.status === 'verified' ? 'success' : (smtp.status === 'invalid' ? 'error' : '')}" id="cms-smtp-feedback" style="${smtp.message ? 'display: block;' : 'display: none;'}">
+            <div class="cms-feedback-content">
+              <span class="cms-feedback-icon">${smtp.status === 'verified' ? '✅' : '❌'}</span>
+              <div class="cms-feedback-text" id="cms-smtp-feedback-text">${escapeHtml(smtp.message || '')}</div>
+            </div>
+            ${smtp.lastVerified ? `<div class="cms-feedback-time">Verified on: ${new Date(smtp.lastVerified).toLocaleString()}</div>` : ''}
+          </div>
+
+          <div class="cms-integration-actions">
+            <button type="button" class="cms-btn cms-btn-secondary" id="cms-verify-smtp-btn">
+              <span>⚡</span> <span>Test SMTP Handshake &amp; Auth</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. ImgBB Cloud Image Hosting -->
       <div class="cms-integration-card" id="cms-card-imgbb">
         <div class="cms-integration-header">
           <div class="cms-integration-brand">
@@ -2421,7 +2671,7 @@
         </div>
       </div>
 
-      <!-- 2. Firebase Firestore Database -->
+      <!-- 6. Firebase Firestore Database -->
       <div class="cms-integration-card" id="cms-card-firebase">
         <div class="cms-integration-header">
           <div class="cms-integration-brand">
@@ -2565,7 +2815,311 @@
       });
     });
 
-    // 3. Verify ImgBB Button
+    // 3. Verify GitHub (Git API) Button
+    const verifyGithubBtn = document.getElementById('cms-verify-github-btn');
+    if (verifyGithubBtn) {
+      verifyGithubBtn.addEventListener('click', async () => {
+        const usernameInput = document.getElementById('cms-github-username');
+        const tokenInput = document.getElementById('cms-github-token');
+        const username = (usernameInput ? usernameInput.value : '').trim() || 'yaminii-sahu';
+        const token = (tokenInput ? tokenInput.value : '').trim();
+        const badgeContainer = document.getElementById('cms-github-status-badge');
+        const feedbackBox = document.getElementById('cms-github-feedback');
+
+        verifyGithubBtn.disabled = true;
+        verifyGithubBtn.innerHTML = '<span class="badge-spinner"></span> <span>Testing Git API &amp; limits...</span>';
+        if (badgeContainer) badgeContainer.innerHTML = getStatusBadgeHtml('loading');
+
+        try {
+          const res = await apiFetch('/api/integrations/verify-github', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, token })
+          });
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            if (badgeContainer) badgeContainer.innerHTML = getStatusBadgeHtml('verified', data.lastVerified);
+            if (feedbackBox) {
+              feedbackBox.className = 'cms-feedback-box success';
+              feedbackBox.style.display = 'block';
+              feedbackBox.innerHTML = `
+                <div class="cms-feedback-content">
+                  <span class="cms-feedback-icon">✅</span>
+                  <div class="cms-feedback-text">${escapeHtml(data.message)}</div>
+                </div>
+                ${data.rateLimit ? `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Remaining: <strong>${data.rateLimit.remaining}</strong> / ${data.rateLimit.limit} req/hr (resets ${new Date(data.rateLimit.reset * 1000).toLocaleTimeString()})</div>` : ''}
+                <div class="cms-feedback-time">Verified on: ${new Date(data.lastVerified || Date.now()).toLocaleString()}</div>
+              `;
+            }
+            showToast('Git API verified successfully!', 'success');
+          } else {
+            if (badgeContainer) badgeContainer.innerHTML = getStatusBadgeHtml('invalid');
+            if (feedbackBox) {
+              feedbackBox.className = 'cms-feedback-box error';
+              feedbackBox.style.display = 'block';
+              feedbackBox.innerHTML = `
+                <div class="cms-feedback-content">
+                  <span class="cms-feedback-icon">❌</span>
+                  <div class="cms-feedback-text">${escapeHtml(data.error || 'GitHub verification failed')}</div>
+                </div>
+              `;
+            }
+            showToast(data.error || 'GitHub API verification failed.', 'error');
+          }
+        } catch (err) {
+          if (badgeContainer) badgeContainer.innerHTML = getStatusBadgeHtml('invalid');
+          if (feedbackBox) {
+            feedbackBox.className = 'cms-feedback-box error';
+            feedbackBox.style.display = 'block';
+            feedbackBox.innerHTML = `
+              <div class="cms-feedback-content">
+                <span class="cms-feedback-icon">❌</span>
+                <div class="cms-feedback-text">Network error verifying GitHub: ${escapeHtml(err.message)}</div>
+              </div>
+            `;
+          }
+          showToast('Network error connecting to GitHub verification.', 'error');
+        } finally {
+          verifyGithubBtn.disabled = false;
+          verifyGithubBtn.innerHTML = '<span>⚡</span> <span>Verify Git API Connection &amp; Check Rate Limits</span>';
+        }
+      });
+    }
+
+    // 4. Verify Vercel KV Button
+    const verifyKvBtn = document.getElementById('cms-verify-kv-btn');
+    if (verifyKvBtn) {
+      verifyKvBtn.addEventListener('click', async () => {
+        const urlInput = document.getElementById('cms-kv-url');
+        const tokenInput = document.getElementById('cms-kv-token');
+        const url = (urlInput ? urlInput.value : '').trim();
+        const token = (tokenInput ? tokenInput.value : '').trim();
+        const badgeContainer = document.getElementById('cms-kv-status-badge');
+        const feedbackBox = document.getElementById('cms-kv-feedback');
+
+        if (!url || !token) {
+          showToast('Please enter both KV REST API URL and Token.', 'error');
+          if (!url && urlInput) urlInput.focus();
+          else if (tokenInput) tokenInput.focus();
+          return;
+        }
+
+        verifyKvBtn.disabled = true;
+        verifyKvBtn.innerHTML = '<span class="badge-spinner"></span> <span>Pinging KV Redis...</span>';
+        if (badgeContainer) badgeContainer.innerHTML = getStatusBadgeHtml('loading');
+
+        try {
+          const res = await apiFetch('/api/integrations/verify-kv', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url, token })
+          });
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            if (badgeContainer) badgeContainer.innerHTML = getStatusBadgeHtml('verified', data.lastVerified);
+            if (feedbackBox) {
+              feedbackBox.className = 'cms-feedback-box success';
+              feedbackBox.style.display = 'block';
+              feedbackBox.innerHTML = `
+                <div class="cms-feedback-content">
+                  <span class="cms-feedback-icon">✅</span>
+                  <div class="cms-feedback-text">${escapeHtml(data.message)}</div>
+                </div>
+                <div class="cms-feedback-time">Verified on: ${new Date(data.lastVerified || Date.now()).toLocaleString()}</div>
+              `;
+            }
+            showToast('Vercel KV connection verified successfully!', 'success');
+          } else {
+            if (badgeContainer) badgeContainer.innerHTML = getStatusBadgeHtml('invalid');
+            if (feedbackBox) {
+              feedbackBox.className = 'cms-feedback-box error';
+              feedbackBox.style.display = 'block';
+              feedbackBox.innerHTML = `
+                <div class="cms-feedback-content">
+                  <span class="cms-feedback-icon">❌</span>
+                  <div class="cms-feedback-text">${escapeHtml(data.error || 'KV ping failed')}</div>
+                </div>
+              `;
+            }
+            showToast(data.error || 'Vercel KV ping failed.', 'error');
+          }
+        } catch (err) {
+          if (badgeContainer) badgeContainer.innerHTML = getStatusBadgeHtml('invalid');
+          if (feedbackBox) {
+            feedbackBox.className = 'cms-feedback-box error';
+            feedbackBox.style.display = 'block';
+            feedbackBox.innerHTML = `
+              <div class="cms-feedback-content">
+                <span class="cms-feedback-icon">❌</span>
+                <div class="cms-feedback-text">Network error verifying KV: ${escapeHtml(err.message)}</div>
+              </div>
+            `;
+          }
+          showToast('Network error verifying KV storage.', 'error');
+        } finally {
+          verifyKvBtn.disabled = false;
+          verifyKvBtn.innerHTML = '<span>⚡</span> <span>Ping Vercel KV Database</span>';
+        }
+      });
+    }
+
+    // 5. Verify Vercel Blob Button
+    const verifyBlobBtn = document.getElementById('cms-verify-blob-btn');
+    if (verifyBlobBtn) {
+      verifyBlobBtn.addEventListener('click', async () => {
+        const tokenInput = document.getElementById('cms-blob-token');
+        const readWriteToken = (tokenInput ? tokenInput.value : '').trim();
+        const badgeContainer = document.getElementById('cms-blob-status-badge');
+        const feedbackBox = document.getElementById('cms-blob-feedback');
+
+        if (!readWriteToken) {
+          showToast('Please enter a Blob Read-Write Token.', 'error');
+          if (tokenInput) tokenInput.focus();
+          return;
+        }
+
+        verifyBlobBtn.disabled = true;
+        verifyBlobBtn.innerHTML = '<span class="badge-spinner"></span> <span>Validating Blob token...</span>';
+        if (badgeContainer) badgeContainer.innerHTML = getStatusBadgeHtml('loading');
+
+        try {
+          const res = await apiFetch('/api/integrations/verify-blob', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ readWriteToken })
+          });
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            if (badgeContainer) badgeContainer.innerHTML = getStatusBadgeHtml('verified', data.lastVerified);
+            if (feedbackBox) {
+              feedbackBox.className = 'cms-feedback-box success';
+              feedbackBox.style.display = 'block';
+              feedbackBox.innerHTML = `
+                <div class="cms-feedback-content">
+                  <span class="cms-feedback-icon">✅</span>
+                  <div class="cms-feedback-text">${escapeHtml(data.message)}</div>
+                </div>
+                <div class="cms-feedback-time">Verified on: ${new Date(data.lastVerified || Date.now()).toLocaleString()}</div>
+              `;
+            }
+            showToast('Blob token verified successfully!', 'success');
+          } else {
+            if (badgeContainer) badgeContainer.innerHTML = getStatusBadgeHtml('invalid');
+            if (feedbackBox) {
+              feedbackBox.className = 'cms-feedback-box error';
+              feedbackBox.style.display = 'block';
+              feedbackBox.innerHTML = `
+                <div class="cms-feedback-content">
+                  <span class="cms-feedback-icon">❌</span>
+                  <div class="cms-feedback-text">${escapeHtml(data.error || 'Blob verification failed')}</div>
+                </div>
+              `;
+            }
+            showToast(data.error || 'Blob token verification failed.', 'error');
+          }
+        } catch (err) {
+          if (badgeContainer) badgeContainer.innerHTML = getStatusBadgeHtml('invalid');
+          if (feedbackBox) {
+            feedbackBox.className = 'cms-feedback-box error';
+            feedbackBox.style.display = 'block';
+            feedbackBox.innerHTML = `
+              <div class="cms-feedback-content">
+                <span class="cms-feedback-icon">❌</span>
+                <div class="cms-feedback-text">Network error verifying Blob: ${escapeHtml(err.message)}</div>
+              </div>
+            `;
+          }
+          showToast('Network error verifying Blob token.', 'error');
+        } finally {
+          verifyBlobBtn.disabled = false;
+          verifyBlobBtn.innerHTML = '<span>⚡</span> <span>Validate Blob Token Format</span>';
+        }
+      });
+    }
+
+    // 6. Verify SMTP Email Button
+    const verifySmtpBtn = document.getElementById('cms-verify-smtp-btn');
+    if (verifySmtpBtn) {
+      verifySmtpBtn.addEventListener('click', async () => {
+        const host = document.getElementById('cms-smtp-host')?.value.trim() || 'smtp.gmail.com';
+        const port = document.getElementById('cms-smtp-port')?.value.trim() || '587';
+        const user = document.getElementById('cms-smtp-user')?.value.trim() || '';
+        const pass = document.getElementById('cms-smtp-pass')?.value.trim() || '';
+        const receiverEmail = document.getElementById('cms-smtp-receiver')?.value.trim() || '';
+        const badgeContainer = document.getElementById('cms-smtp-status-badge');
+        const feedbackBox = document.getElementById('cms-smtp-feedback');
+
+        if (!user || !pass) {
+          showToast('Please enter both SMTP user/email and password.', 'error');
+          if (!user) document.getElementById('cms-smtp-user')?.focus();
+          else document.getElementById('cms-smtp-pass')?.focus();
+          return;
+        }
+
+        verifySmtpBtn.disabled = true;
+        verifySmtpBtn.innerHTML = '<span class="badge-spinner"></span> <span>Testing SMTP handshake...</span>';
+        if (badgeContainer) badgeContainer.innerHTML = getStatusBadgeHtml('loading');
+
+        try {
+          const res = await apiFetch('/api/integrations/verify-smtp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ host, port, user, pass, receiverEmail })
+          });
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            if (badgeContainer) badgeContainer.innerHTML = getStatusBadgeHtml('verified', data.lastVerified);
+            if (feedbackBox) {
+              feedbackBox.className = 'cms-feedback-box success';
+              feedbackBox.style.display = 'block';
+              feedbackBox.innerHTML = `
+                <div class="cms-feedback-content">
+                  <span class="cms-feedback-icon">✅</span>
+                  <div class="cms-feedback-text">${escapeHtml(data.message)}</div>
+                </div>
+                <div class="cms-feedback-time">Verified on: ${new Date(data.lastVerified || Date.now()).toLocaleString()}</div>
+              `;
+            }
+            showToast('SMTP credentials verified successfully!', 'success');
+          } else {
+            if (badgeContainer) badgeContainer.innerHTML = getStatusBadgeHtml('invalid');
+            if (feedbackBox) {
+              feedbackBox.className = 'cms-feedback-box error';
+              feedbackBox.style.display = 'block';
+              feedbackBox.innerHTML = `
+                <div class="cms-feedback-content">
+                  <span class="cms-feedback-icon">❌</span>
+                  <div class="cms-feedback-text">${escapeHtml(data.error || 'SMTP verification failed')}</div>
+                </div>
+              `;
+            }
+            showToast(data.error || 'SMTP verification failed.', 'error');
+          }
+        } catch (err) {
+          if (badgeContainer) badgeContainer.innerHTML = getStatusBadgeHtml('invalid');
+          if (feedbackBox) {
+            feedbackBox.className = 'cms-feedback-box error';
+            feedbackBox.style.display = 'block';
+            feedbackBox.innerHTML = `
+              <div class="cms-feedback-content">
+                <span class="cms-feedback-icon">❌</span>
+                <div class="cms-feedback-text">Network error verifying SMTP: ${escapeHtml(err.message)}</div>
+              </div>
+            `;
+          }
+          showToast('Network error connecting to verification service.', 'error');
+        } finally {
+          verifySmtpBtn.disabled = false;
+          verifySmtpBtn.innerHTML = '<span>⚡</span> <span>Test SMTP Handshake &amp; Auth</span>';
+        }
+      });
+    }
+
+    // 7. Verify ImgBB Button
     const verifyImgbbBtn = document.getElementById('cms-verify-imgbb-btn');
     if (verifyImgbbBtn) {
       verifyImgbbBtn.addEventListener('click', async () => {
@@ -2739,11 +3293,26 @@
       });
     }
 
-    // 5. Save Integrations Button
+    // 9. Save Integrations Button
     const saveBtn = document.getElementById('cms-save-integrations-btn');
     if (saveBtn) {
       saveBtn.addEventListener('click', async () => {
+        const githubUsername = document.getElementById('cms-github-username')?.value.trim() || 'yaminii-sahu';
+        const githubToken = document.getElementById('cms-github-token')?.value.trim() || '';
+
+        const kvUrl = document.getElementById('cms-kv-url')?.value.trim() || '';
+        const kvToken = document.getElementById('cms-kv-token')?.value.trim() || '';
+
+        const blobToken = document.getElementById('cms-blob-token')?.value.trim() || '';
+
+        const smtpHost = document.getElementById('cms-smtp-host')?.value.trim() || 'smtp.gmail.com';
+        const smtpPort = document.getElementById('cms-smtp-port')?.value.trim() || '587';
+        const smtpUser = document.getElementById('cms-smtp-user')?.value.trim() || '';
+        const smtpPass = document.getElementById('cms-smtp-pass')?.value.trim() || '';
+        const smtpReceiver = document.getElementById('cms-smtp-receiver')?.value.trim() || '';
+
         const imgbbKey = document.getElementById('cms-imgbb-key')?.value.trim() || '';
+
         const projectId = document.getElementById('cms-firebase-project-id')?.value.trim() || '';
         const apiKey = document.getElementById('cms-firebase-api-key')?.value.trim() || '';
         const authDomain = document.getElementById('cms-firebase-auth-domain')?.value.trim() || '';
@@ -2762,6 +3331,24 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
+              github: {
+                username: githubUsername,
+                token: githubToken
+              },
+              vercelKv: {
+                url: kvUrl,
+                token: kvToken
+              },
+              vercelBlob: {
+                readWriteToken: blobToken
+              },
+              smtp: {
+                host: smtpHost,
+                port: smtpPort,
+                user: smtpUser,
+                pass: smtpPass,
+                receiverEmail: smtpReceiver
+              },
               imgbb: {
                 apiKey: imgbbKey
               },
