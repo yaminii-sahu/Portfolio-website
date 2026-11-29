@@ -488,8 +488,9 @@
         "Node.js",
         "FastAPI"
       ],
-      "liveUrl": "https://kishanverify.vercel.app",
-      "demoUrl": "https://kishanverify.vercel.app",
+      "homepage": "https://kishanverify.onrender.com",
+      "liveUrl": "https://kishanverify.onrender.com",
+      "demoUrl": "https://kishanverify.onrender.com",
       "githubUrl": "https://github.com/yaminii-sahu/KishanVerify",
       "client": "Agricultural Financial Transparency",
       "role": "Full-Stack Developer & Designer",
