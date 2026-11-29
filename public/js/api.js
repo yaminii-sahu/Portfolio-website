@@ -1,0 +1,869 @@
+/**
+ * API Client Module
+ * Centralizes content fetching, caching, and state synchronization.
+ * Supports online Express API mode, local network fallback, and offline file:/// fallback.
+ */
+
+(function () {
+  'use strict';
+
+  let cachedContent = null;
+
+  // Embedded default content fallback ensuring the portfolio works seamlessly
+  // even if opened directly via file:/// without running a local server.
+  const DEFAULT_CONTENT = {
+  "siteSettings": {
+    "name": "Yamini Sahu",
+    "title": "Front-End Developer & Designer",
+    "tagline": "Crafting clean, accessible, and high-performance digital experiences with pixel perfection and modern web technologies.",
+    "logo": {
+      "text": "YS",
+      "fontFamily": "Poppins, sans-serif",
+      "size": 42,
+      "fontSize": 17,
+      "fontWeight": "700",
+      "letterSpacing": 1,
+      "color": "",
+      "bgColor": "",
+      "borderColor": "",
+      "borderWidth": 1,
+      "borderRadius": 50
+    },
+    "favicon": "/assets/logo.png",
+    "theme": "system",
+    "themeDefaults": {
+      "defaultTheme": "system",
+      "accentColorDark": "#ffffff",
+      "accentColorLight": "#5b21b6"
+    },
+    "accentColors": {
+      "dark": "#ffffff",
+      "light": "#5b21b6"
+    },
+    "socialLinks": {
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com",
+      "instagram": "https://instagram.com"
+    },
+    "resumeUrl": "https://drive.google.com/file/d/1fuSgjlcZ5kSdXb_IhC-eLFno_hgqY7AG/view?usp=sharing",
+    "resumeFileName": "Yamini_Sahu_Resume.pdf",
+    "cvFilePath": "/uploads/Yamini_Sahu_Resume.pdf",
+    "cvUrl": "https://drive.google.com/file/d/1A8fdxlEqwiD20Y6QT3l-fIFpc7l4HyDT/view?usp=sharing",
+    "cvFileName": "Yamini_Sahu_CV.pdf",
+    "contactEmail": "yaminisahu1302@gmail.com",
+    "contactPhone": "",
+    "contactLocation": "Bhilai (Dist: DURG) Chhattisgarh",
+    "pageTitles": {
+      "home": "Yamini Sahu — Front-End Developer & Designer",
+      "services": "Services — Yamini Sahu | Front-End Engineering & UI/UX",
+      "about": "About Me — Yamini Sahu | Background & Philosophy",
+      "skills": "Skills & Capabilities — Yamini Sahu | Technologies & Tools",
+      "projects": "Featured Projects — Yamini Sahu | Portfolio Showcase",
+      "contact": "Contact — Let's Talk | Yamini Sahu"
+    },
+    "metaDescriptions": {
+      "home": "Crafting clean, accessible, and high-performance digital experiences with pixel perfection and modern web technologies.",
+      "services": "Explore tailored creative and engineering services including UI/UX design, frontend architecture, and design systems.",
+      "about": "Learn more about Yamini Sahu's journey, engineering philosophy, approach to digital products, and career timeline.",
+      "skills": "A comprehensive overview of frontend proficiencies, design competencies, and development toolkits.",
+      "projects": "A curated collection of web applications, design systems, and interaction experiments.",
+      "contact": "Get in touch for project inquiries, freelance collaborations, or engineering consultations."
+    },
+    "logoConfig": {
+      "text": "YS",
+      "fontFamily": "Poppins, sans-serif",
+      "size": 42,
+      "fontSize": 17,
+      "fontWeight": "700",
+      "letterSpacing": 1,
+      "color": "",
+      "bgColor": "",
+      "borderColor": "",
+      "borderWidth": 1,
+      "borderRadius": 50
+    }
+  },
+  "theme": {
+    "defaultTheme": "system",
+    "accentColorDark": "#ffffff",
+    "accentColorLight": "#5b21b6",
+    "fontFamily": "Poppins, sans-serif",
+    "cursorGlow": {
+      "enabled": true,
+      "preset": "MEDIUM",
+      "color": "#e7d5ef",
+      "size": 250,
+      "opacity": 0.45,
+      "blur": 35
+    },
+    "cursorGlowColor": "#e7d5ef",
+    "cursorGlowEnabled": true
+  },
+  "navigation": [
+    {
+      "id": "home",
+      "label": "Home",
+      "path": "/",
+      "visible": true,
+      "visibleInNav": true,
+      "order": 1
+    },
+    {
+      "id": "services",
+      "label": "Services",
+      "path": "/services",
+      "visible": true,
+      "visibleInNav": true,
+      "order": 2
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "path": "/about",
+      "visible": true,
+      "visibleInNav": true,
+      "order": 3
+    },
+    {
+      "id": "skills",
+      "label": "Skills",
+      "path": "/skills",
+      "visible": true,
+      "visibleInNav": true,
+      "order": 4
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "path": "/projects",
+      "visible": true,
+      "visibleInNav": true,
+      "order": 5
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "path": "/contact",
+      "visible": false,
+      "visibleInNav": true,
+      "order": 6
+    }
+  ],
+  "services": [
+    {
+      "id": "srv-2",
+      "title": "Frontend Development",
+      "description": "Building responsive, interactive and visually polished websites with clean, maintainable frontend code.",
+      "tags": [
+        "HTML/CSS",
+        "JavaScript"
+      ],
+      "deliverables": [
+        "Responsive Web Interfaces",
+        "Interactive Animations",
+        "Cross-Browser Compatibility",
+        "Mobile-First Development",
+        "Optimized Core Web Vitals"
+      ]
+    },
+    {
+      "id": "srv-3",
+      "title": "Full-Stack Development",
+      "description": "Developing complete web applications with functional frontends, backend APIs and database integration.",
+      "tags": [
+        "Python",
+        "FastAPI"
+      ],
+      "deliverables": [
+        "REST API Integration",
+        "Authentication Systems",
+        "Database Integration",
+        "Admin Dashboards"
+      ]
+    },
+    {
+      "id": "srv-1",
+      "title": "UI/UX Website Design",
+      "description": "Designing clean, modern and user-focused interfaces that turn ideas into engaging digital experiences.",
+      "tags": [
+        "Figma",
+        "UI Design",
+        "Prototypin"
+      ],
+      "deliverables": [
+        "Responsive Website Designs",
+        "Interactive  UI Components",
+        "Wireframes & User Flows",
+        "Dark / Light Theme Systems"
+      ]
+    },
+    {
+      "id": "srv-4",
+      "title": "AI-Powered Applications",
+      "description": "Integrating AI into applications to create intelligent, automated and personalized digital experiences.",
+      "tags": [
+        "Python",
+        "LLMs",
+        "RAG",
+        "AI APIs"
+      ],
+      "deliverables": [
+        "AI Chatbots & Assistants",
+        "AI API Integration",
+        "RAG-Based Applications",
+        "AI Workflow Automation"
+      ]
+    },
+    {
+      "id": "srv-1790778740043",
+      "title": "Flutter App Development",
+      "description": "Building modern cross-platform applications with responsive interfaces and practical application workflows.",
+      "tags": [
+        "Flutter",
+        "Dart",
+        "Firebase/API"
+      ],
+      "deliverables": [
+        "Cross-Platform Apps",
+        "Responsive App UI",
+        "API Integration",
+        "Offline-First Features"
+      ]
+    },
+    {
+      "id": "srv-1790778842602",
+      "title": "MS Office & Productivity",
+      "description": "Creating professional documents, presentations and spreadsheets that are organized, visually polished and easy to use.",
+      "tags": [
+        "MS Word",
+        "PowerPoint",
+        "Excel"
+      ],
+      "deliverables": [
+        "Professional PowerPoint Presentations",
+        "MS Word Documents & Reports",
+        "Excel Sheets & Data Organization",
+        "Templates & Document Formatting"
+      ]
+    },
+    {
+      "id": "srv-1790778996417",
+      "title": "Dashboard & CMS Development",
+      "description": "Building intuitive dashboards and custom CMS platforms that make it simple to manage content, users and application data.",
+      "tags": [
+        "React",
+        "JavaScript",
+        "REST APIs",
+        "Database"
+      ],
+      "deliverables": [
+        "Custom Admin Dashboards",
+        "Dynamic Content Management",
+        "User & Role Management",
+        "Data & Analytics Panels"
+      ]
+    },
+    {
+      "id": "srv-1790779091739",
+      "title": "Graphic Design",
+      "description": "Creating clean, engaging visual designs that help brands, products and ideas stand out across digital platforms.",
+      "tags": [
+        "Canva",
+        "Figma",
+        "Adobe"
+      ],
+      "deliverables": [
+        "Social Media Graphics",
+        "Posters & Promotional Designs",
+        "Logos & Brand Assets",
+        "Presentation & Marketing Graphics"
+      ]
+    }
+  ],
+  "approach": [
+    {
+      "id": "app-1",
+      "number": "01",
+      "step": "01",
+      "title": "Discovery & Architecture",
+      "text": "Deep-diving into problem statements, defining user personas, and crafting architectural component systems before writing code.",
+      "description": "Deep-diving into problem statements, defining user personas, and crafting architectural component systems before writing code."
+    },
+    {
+      "id": "app-2",
+      "number": "02",
+      "step": "02",
+      "title": "Engineering & Craft",
+      "text": "Writing semantic, performant, and type-safe front-end code with clean separations of concerns and modular components.",
+      "description": "Writing semantic, performant, and type-safe front-end code with clean separations of concerns and modular components."
+    },
+    {
+      "id": "app-3",
+      "number": "03",
+      "step": "03",
+      "title": "Refinement & Polish",
+      "text": "Benchmarking Core Web Vitals, testing across viewport breakpoints, ensuring AA accessibility, and perfecting micro-delights.",
+      "description": "Benchmarking Core Web Vitals, testing across viewport breakpoints, ensuring AA accessibility, and perfecting micro-delights."
+    }
+  ],
+  "stats": [
+    {
+      "id": "stat-1",
+      "label": "Years of Experience",
+      "value": "04+"
+    },
+    {
+      "id": "stat-2",
+      "label": "Projects Completed",
+      "value": "35+"
+    },
+    {
+      "id": "stat-3",
+      "label": "Clients Served",
+      "value": "20+"
+    }
+  ],
+  "skillGroups": [
+    {
+      "id": "group-1",
+      "groupName": "Core Skills",
+      "tags": [
+        "Semantic HTML5",
+        "Modern CSS3 / SCSS",
+        "JavaScript (ES6+)",
+        "Responsive Web Design",
+        "Web Accessibility (a11y)"
+      ]
+    },
+    {
+      "id": "group-2",
+      "groupName": "Frontend Tech",
+      "tags": [
+        "CSS Variables & Layouts",
+        "DOM Manipulation",
+        "REST APIs & Fetch",
+        "Single Page Architecture",
+        "Cross-Browser Compatibility"
+      ]
+    },
+    {
+      "id": "group-3",
+      "groupName": "Design Tools",
+      "tags": [
+        "Figma & FigJam",
+        "Wireframing & Prototyping",
+        "Design Tokens",
+        "Typography & Hierarchy",
+        "Color Theory & Contrast"
+      ]
+    },
+    {
+      "id": "group-4",
+      "groupName": "Tools & Interaction",
+      "tags": [
+        "Git & GitHub",
+        "Chrome DevTools",
+        "Performance Audits",
+        "WordPress Development",
+        "Micro-Interactions"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill-1",
+      "category": "Core Skills",
+      "items": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "UI/UX design",
+        "Graphic Design",
+        "Git/Github"
+      ],
+      "proficiency": 95,
+      "icon": "⚡"
+    },
+    {
+      "id": "skill-2",
+      "category": "Full-Stack Tech",
+      "items": [
+        "CSS",
+        "HTML",
+        "REST APIs & Fetch",
+        "Database Integration",
+        "Python"
+      ],
+      "proficiency": 92,
+      "icon": "💻"
+    },
+    {
+      "id": "sk-1790789250362",
+      "category": "App Development",
+      "icon": "📱",
+      "proficiency": 90,
+      "items": [
+        "Flutter",
+        "Dart",
+        "Cross-Platform Development",
+        "Responsive App UI",
+        "API Integration",
+        "Offline-First Development"
+      ]
+    },
+    {
+      "id": "skill-4",
+      "category": "MS Office & Productivity",
+      "items": [
+        "Microsoft Word",
+        "Microsoft PowerPoint",
+        "Microsoft Excel",
+        "Document Formatting",
+        "Presentation Design",
+        "Spreadsheet Management"
+      ],
+      "proficiency": 86,
+      "icon": "🛠️"
+    },
+    {
+      "id": "skill-3",
+      "category": "Design Tools",
+      "items": [
+        "Figma",
+        "Canva",
+        "Adobe"
+      ],
+      "proficiency": 83,
+      "icon": "🎨"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "title": "Aura Design System",
+      "category": "Design Systems",
+      "summary": "An enterprise-grade, accessible design system and component showcase with dark/light theming tokens, live documentation, and keyboard navigation.",
+      "description": "Aura was developed to bridge the divide between design tokens in Figma and zero-runtime CSS properties in code. It contains over 40 accessible components tested to WCAG 2.1 AA specifications with comprehensive interactive documentation.",
+      "image": "/assets/project-1.svg",
+      "gallery": [
+        "/assets/project-1.svg"
+      ],
+      "tags": [
+        "Design System",
+        "CSS Architecture",
+        "Figma Tokens"
+      ],
+      "liveUrl": "https://example.com/aura",
+      "githubUrl": "https://github.com/example/aura",
+      "client": "Aura Labs Inc.",
+      "role": "Lead System Architect",
+      "year": "2024",
+      "featured": true,
+      "challenges": "Synchronizing Figma design tokens automatically with CSS custom variables without adding build-step bloat.",
+      "solution": "Developed a streamlined token mapping schema and fluid typography clamps that scale seamlessly across device viewports.",
+      "visible": true,
+      "demoUrl": "https://example.com/aura",
+      "projectUrl": "/project?id=proj-1"
+    },
+    {
+      "id": "proj-2",
+      "title": "Minimalist Studio Showcase",
+      "category": "Interaction",
+      "summary": "A high-performance portfolio platform featuring custom smooth scroll choreography, WebGL canvas effects, and sub-1s load times.",
+      "description": "Built for a boutique creative agency, this portfolio features buttery-smooth scroll interactions, generative vector backgrounds, and a sub-100KB initial payload footprint.",
+      "image": "/assets/project-2.svg",
+      "gallery": [
+        "/assets/project-2.svg"
+      ],
+      "tags": [
+        "Modern JS",
+        "Scroll Driven",
+        "Performance"
+      ],
+      "liveUrl": "https://example.com/studio",
+      "githubUrl": "https://github.com/example/studio",
+      "client": "Studio 26 Creative",
+      "role": "Creative Developer",
+      "year": "2024",
+      "featured": true,
+      "challenges": "Ensuring fluid 60 FPS transitions while rendering responsive geometric elements across low-powered mobile devices.",
+      "solution": "Utilized CSS transform-composited layers and passive IntersectionObserver ticks, eliminating main thread jank entirely.",
+      "visible": true,
+      "demoUrl": "https://example.com/studio",
+      "projectUrl": "/project?id=proj-2"
+    },
+    {
+      "id": "proj-3",
+      "title": "Pulse Analytics Dashboard",
+      "category": "Web Apps",
+      "summary": "Real-time analytics dashboard with interactive data charts, filter controls, responsive telemetry cards, and zero external framework overhead.",
+      "description": "A responsive operational dashboard displaying continuous real-time telemetry metrics with interactive SVG graphs, date-range filters, and configurable alert triggers.",
+      "image": "/assets/project-3.svg",
+      "gallery": [
+        "/assets/project-3.svg"
+      ],
+      "tags": [
+        "SVG Charts",
+        "CSS Grid",
+        "REST API"
+      ],
+      "liveUrl": "https://example.com/pulse",
+      "githubUrl": "https://github.com/example/pulse",
+      "client": "Pulse Analytics",
+      "role": "Full-Stack Frontend Engineer",
+      "year": "2023",
+      "featured": true,
+      "challenges": "Rendering large datasets and live chart streams smoothly without external heavy visualization libraries.",
+      "solution": "Built custom SVG path interpolation utilities and virtualized tables that render only visible rows.",
+      "visible": true,
+      "demoUrl": "https://example.com/pulse",
+      "projectUrl": "/project?id=proj-3"
+    }
+  ],
+  "profile": {
+    "name": "Yamini Sahu",
+    "initials": "YS",
+    "title": "B.Tech CSE Student",
+    "greeting": "I am Yamini Sahu",
+    "tagline": "CSE student and developer exploring frontend, full-stack development, UI/UX ,Graphic designing and AI to create useful, modern products.",
+    "avatarUrl": "/uploads/yaminisahu-removebg-preview-1790675509145-673215.png",
+    "avatarUrlDark": "/uploads/yaminisahu-removebg-preview-1790675509145-673215.png",
+    "avatarUrlLight": "/uploads/yaminisahu-removebg-preview-1790675500321-828073.png",
+    "resumeUrl": "https://drive.google.com/file/d/1fuSgjlcZ5kSdXb_IhC-eLFno_hgqY7AG/view?usp=sharing",
+    "resumeFileName": "Yamini_Sahu_Resume.pdf",
+    "resumeButtonText": "Download Resume",
+    "cvUrl": "https://drive.google.com/file/d/1A8fdxlEqwiD20Y6QT3l-fIFpc7l4HyDT/view?usp=sharing",
+    "cvFileName": "_Yamini_Sahu_CV.pdf",
+    "cvButtonText": "Download CV",
+    "availableForHire": true,
+    "availabilityText": "Available for new projects",
+    "socialLinks": {
+      "github": "https://github.com/yaminii-sahu",
+      "linkedin": "https://www.linkedin.com/in/yaminii-sahu",
+      "instagram": "https://instagram.com/_.yamini.sahu._",
+      "email": "yaminisahu1302@gmail.com"
+    }
+  },
+  "about": {
+    "heading": "About Me",
+    "subheading": "Developer, designer, and problem solver turning ideas into meaningful digital products.",
+    "bio": "I’m a developer and creative problem solver who enjoys turning ideas into modern digital experiences. I work across web development, AI, Flutter apps, dashboards, CMS, UI/UX, and graphic design. I love learning new technologies, solving real-world problems, and transforming simple ideas into functional, engaging, and polished products.",
+    "approach": [
+      {
+        "step": "01",
+        "title": "Discover & Plan",
+        "description": "Understanding the idea, defining the goals, and planning the right solution before development begins. I focus on the problem, target users, required features, and overall project structure to create a clear direction."
+      },
+      {
+        "step": "02",
+        "title": "Design & Build",
+        "description": "Turning ideas into clean, functional, and engaging digital experiences through design and development.\n\nI combine UI/UX, frontend, backend, AI, and app development to build products that are responsive, intuitive, and practical."
+      },
+      {
+        "step": "03",
+        "title": "Test & Refine",
+        "description": "Testing, improving, and polishing every part of the product to create a smooth final experience.\n\nI fix issues, improve responsiveness and performance, test across devices, and refine the details before delivery."
+      }
+    ],
+    "timeline": [
+      {
+        "year": "2025 — Present",
+        "role": "B.Tech — Computer Science & Engineering",
+        "company": "Shri Shankaracharya Technical Campus",
+        "description": "Pursuing Computer Science Engineering with a focus on software development, web technologies, AI, and emerging technologies."
+      },
+      {
+        "year": "2025",
+        "role": "Higher Secondary Education — PCM",
+        "company": "Nirmala Rani Vidyalaya",
+        "description": "Completed higher secondary education with Physics, Chemistry, and Mathematics."
+      }
+    ],
+    "stats": [
+      {
+        "id": "stat-1",
+        "value": "04+",
+        "label": "Years of Experience"
+      },
+      {
+        "id": "stat-2",
+        "value": "35+",
+        "label": "Projects Completed"
+      },
+      {
+        "id": "stat-3",
+        "value": "25+",
+        "label": "Clients Served"
+      }
+    ],
+    "showStats": false,
+    "badgeText": "Full Biography & Ethos",
+    "showBadge": false,
+    "heroTitle": "A Computer Science Engineer Building Beyond Code.",
+    "approachHeading": "My Approach to Building",
+    "approachSubheading": "From understanding the problem to building, testing, and refining the solution.",
+    "showTimeline": true,
+    "experienceHeading": "Experience & Education",
+    "experienceSubheading": "My academic journey and the foundation behind what I build."
+  },
+  "pagesSeo": {
+    "home": {
+      "title": "Yamini Sahu — Front-End Developer & Designer",
+      "description": "Crafting clean, accessible, and high-performance digital experiences with pixel perfection and modern web technologies.",
+      "ogTitle": "Yamini Sahu — Front-End Developer & Designer"
+    },
+    "services": {
+      "title": "Services — Yamini Sahu | Front-End Engineering & UI/UX",
+      "description": "Explore tailored creative and engineering services including UI/UX design, frontend architecture, and design systems.",
+      "ogTitle": "Services — Yamini Sahu"
+    },
+    "about": {
+      "title": "About Me — Yamini Sahu | Background, Timeline & Approach",
+      "description": "Learn more about Yamini Sahu's journey, engineering philosophy, approach to digital products, and career timeline.",
+      "ogTitle": "About Me — Yamini Sahu"
+    },
+    "skills": {
+      "title": "Skills & Capabilities — Yamini Sahu | Technologies & Tooling",
+      "description": "A comprehensive overview of frontend proficiencies, design competencies, and development toolkits.",
+      "ogTitle": "Skills & Capabilities — Yamini Sahu"
+    },
+    "projects": {
+      "title": "Featured Projects — Yamini Sahu | Portfolio Showcase",
+      "description": "A curated collection of web applications, design systems, and interaction experiments.",
+      "ogTitle": "Featured Projects — Yamini Sahu"
+    },
+    "projectDetail": {
+      "title": "Project Details — Yamini Sahu",
+      "description": "In-depth case study, tech stack breakdown, and live demos.",
+      "ogTitle": "Project Details — Yamini Sahu"
+    },
+    "contact": {
+      "title": "Contact — Let's Talk | Yamini Sahu",
+      "description": "Get in touch for project inquiries, freelance collaborations, or engineering consultations.",
+      "ogTitle": "Contact — Yamini Sahu"
+    }
+  },
+  "sectionsVisibility": {
+    "hero": true,
+    "services": true,
+    "about": true,
+    "skills": true,
+    "projects": true,
+    "contact": true,
+    "stats": false
+  },
+  "toolsList": [
+    "VS Code",
+    "Figma",
+    "Git",
+    "GitHub",
+    "Chrome DevTools",
+    "WordPress",
+    "Postman",
+    "Lighthouse",
+    "Vercel",
+    "Node.js"
+  ],
+  "projectCategories": [
+    "All",
+    "Web Apps",
+    "Design Systems",
+    "Interaction"
+  ],
+  "contact": {
+    "heading": "Let's Talk",
+    "subheading": "Have a project in mind, an opportunity to discuss, or just want to connect? My inbox is always open.",
+    "email": "yaminisahu1302@gmail.com",
+    "location": "Bhilai (Dist: DURG) Chhattisgarh",
+    "formHeading": "Send a Message",
+    "formButtonText": "Send Message"
+  },
+  "footer": {
+    "text": "© Yamini Sahu. All rights reserved.",
+    "subtext": "Designed & coded with attention to every pixel and keystroke."
+  },
+  "whatIDo": {
+    "heading": "What I Do",
+    "subtitle": "From websites and apps to AI-powered solutions, I build ideas into functional products."
+  },
+  "servicesPage": {
+    "heading": "Services & Offerings",
+    "subtitle": "A range of creative and technical services to bring your ideas to life."
+  },
+  "skillsHeading": "Skills & Technologies",
+  "skillsSubtitle": "A blend of development, AI, design, and creative tools shaping my work",
+  "toolsStackHeading": "Development & Design Stack",
+  "toolsStackSubtitle": "The software, build utilities, and platforms I rely on day-to-day to ship production software.",
+  "projectsPage": {
+    "heading": "Selected Works",
+    "subtitle": "Projects that reflect my journey across development, AI, design, and technology."
+  },
+  "homeProjects": {
+    "heading": "Featured Projects",
+    "subtitle": "A curated selection of recent work blending technical engineering with high-touch aesthetic execution."
+  },
+  "messages": []
+};
+
+  async function getContent(forceRefresh = false) {
+    if (cachedContent && !forceRefresh) {
+      return cachedContent;
+    }
+
+    // 1. Try local Express API endpoint
+    try {
+      const response = await fetch('/api/content');
+      if (response.ok) {
+        const data = await response.json();
+        cachedContent = data;
+        window.portfolioData = data;
+        try {
+          localStorage.setItem('portfolio_offline_data', JSON.stringify(data));
+        } catch (e) {}
+        applyDynamicAccents();
+        return data;
+      }
+    } catch (e) {
+      // Primary fetch failed (likely file:/// protocol or different port)
+    }
+
+    // 2. If opened via file:/// or different dev port, try localhost:3000
+    if (window.location.protocol === 'file:' || window.location.port !== '3000') {
+      try {
+        const res3000 = await fetch('http://localhost:3000/api/content');
+        if (res3000.ok) {
+          const data3000 = await res3000.json();
+          cachedContent = data3000;
+          window.portfolioData = data3000;
+          try {
+            localStorage.setItem('portfolio_offline_data', JSON.stringify(data3000));
+          } catch (e) {}
+          applyDynamicAccents();
+          return data3000;
+        }
+      } catch (e) {}
+    }
+
+    // 3. Fallback to localStorage offline copy if available
+    try {
+      const stored = localStorage.getItem('portfolio_offline_data');
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        cachedContent = parsed;
+        window.portfolioData = parsed;
+        applyDynamicAccents();
+        return parsed;
+      }
+    } catch (e) {}
+
+    // 4. Default embedded fallback
+    cachedContent = JSON.parse(JSON.stringify(DEFAULT_CONTENT));
+    window.portfolioData = cachedContent;
+    applyDynamicAccents();
+    return cachedContent;
+  }
+
+  function applyDynamicAccents() {
+    if (window.ThemeEngine) {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      window.ThemeEngine.applyDynamicAccents(currentTheme);
+    }
+  }
+
+  async function saveContent(content) {
+    let endpoint = '/api/content';
+    if (window.location.protocol === 'file:' || window.location.port !== '3000') {
+      endpoint = 'http://localhost:3000/api/content';
+    }
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(content)
+      });
+
+      const data = await response.json();
+      if (response.ok && data.success) {
+        cachedContent = data.content;
+        window.portfolioData = data.content;
+        try {
+          localStorage.setItem('portfolio_offline_data', JSON.stringify(data.content));
+        } catch (e) {}
+        return { success: true, content: data.content };
+      }
+      return { success: false, error: data.error || 'Failed to save' };
+    } catch (err) {
+      // Offline fallback save
+      cachedContent = content;
+      window.portfolioData = content;
+      try {
+        localStorage.setItem('portfolio_offline_data', JSON.stringify(content));
+      } catch (e) {}
+      return { success: true, content, offline: true };
+    }
+  }
+
+  async function resetContent() {
+    let endpoint = '/api/content/reset';
+    if (window.location.protocol === 'file:' || window.location.port !== '3000') {
+      endpoint = 'http://localhost:3000/api/content/reset';
+    }
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+
+      const data = await response.json();
+      if (response.ok && data.success) {
+        cachedContent = data.content;
+        window.portfolioData = data.content;
+        return { success: true, content: data.content };
+      }
+      return { success: false, error: data.error || 'Failed to reset' };
+    } catch (err) {
+      cachedContent = JSON.parse(JSON.stringify(DEFAULT_CONTENT));
+      window.portfolioData = cachedContent;
+      return { success: true, content: cachedContent, offline: true };
+    }
+  }
+
+  async function uploadFile(file) {
+    let endpoint = '/api/upload';
+    if (window.location.protocol === 'file:' || window.location.port !== '3000') {
+      endpoint = 'http://localhost:3000/api/upload';
+    }
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      body: formData
+    });
+
+    const data = await response.json();
+    return { ok: response.ok, data };
+  }
+
+  function setContent(data) {
+    cachedContent = data;
+    window.portfolioData = data;
+  }
+
+  function clearCache() {
+    cachedContent = null;
+  }
+
+  window.portfolioAPI = {
+    getContent,
+    saveContent,
+    resetContent,
+    uploadFile,
+    setContent,
+    clearCache
+  };
+
+})();

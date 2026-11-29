@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills &amp; Capabilities — Yamini Sahu | Technologies &amp; Tooling</title>
+  <meta name="description" content="A comprehensive overview of frontend proficiencies, design competencies, and development toolkits.">
+  <meta property="og:title" content="Skills &amp; Capabilities — Yamini Sahu">
+
+  <!-- Tiny Head Script to Prevent Flash of Wrong Theme (FOUT) -->
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('portfolio_theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/png" href="./assets/logo.png">
+  <link rel="apple-touch-icon" href="./assets/logo.png">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./css/themes.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/cms.css">
+</head>
+<body data-page="skills">
+
+  <!-- Live Mode Top Bar -->
+  <div id="cms-topbar-banner" class="cms-topbar-banner" style="display: none;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <span class="cms-live-badge">Live CMS Active</span>
+      <span>Click any bordered text to edit inline, or open CMS Studio (Alt+Y).</span>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button id="cms-banner-toggle-drawer" class="cms-mini-btn" style="color: var(--text); background: var(--surface-2);">CMS Studio (Alt+Y)</button>
+      <button id="cms-banner-save" class="cms-mini-btn" style="background: #10b981; color: #000; font-weight: 600;">Save &amp; Publish</button>
+      <button id="cms-banner-close" class="cms-mini-btn">Exit CMS (Esc)</button>
+    </div>
+  </div>
+
+  <div id="site-header-container"></div>
+
+  <main>
+    <!-- Header -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="section-header reveal-fade-up">
+          <h1 class="section-title" id="skills-page-heading" data-cms-path="skillsHeading">Skills &amp; Technologies</h1>
+          <p class="section-subtitle" id="skills-page-subtitle" data-cms-path="skillsSubtitle">A balanced spectrum of modern front-end engineering, interactive systems, design tokens, and performance diagnostics.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Skill Groups with Animated Proficiency Bars & Tag Pills -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="skills-grid" id="skills-page-grid">
+          <!-- Dynamically populated from /api/content -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Development Tools & Workflow Suite -->
+    <section class="section" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section-header reveal-fade-up">
+          <h2 class="section-title" id="skills-stack-heading" data-cms-path="toolsStackHeading">Development &amp; Design Stack</h2>
+          <p class="section-subtitle" id="skills-stack-subtitle" data-cms-path="toolsStackSubtitle">The software, build utilities, and platforms I rely on day-to-day to ship production software.</p>
+        </div>
+
+        <div class="tools-cloud reveal-fade-up" id="tools-cloud-container">
+          <!-- Dynamically populated chips -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="cta-banner reveal-fade-up">
+          <h2>Need a specific tech stack or framework?</h2>
+          <p>Let's talk through your architectural requirements, performance budgets, and project timeline.</p>
+          <a href="/contact" class="btn-primary">Initiate Project &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-container"></div>
+
+  <!-- Hidden CMS Components -->
+  <div class="cms-modal-backdrop" id="cms-login-modal" aria-hidden="true">
+    <div class="cms-modal" role="dialog" aria-labelledby="cms-modal-title">
+      <div class="cms-modal-header">
+        <h3 class="cms-modal-title" id="cms-modal-title"><span>🔒</span> Admin Authentication</h3>
+        <button class="cms-modal-close" id="cms-modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="cms-login-form">
+        <div class="cms-input-group">
+          <label for="cms-password" class="form-label">Enter Admin Password</label>
+          <div class="cms-password-wrapper">
+            <input type="password" id="cms-password" class="cms-input" placeholder="Password" autocomplete="current-password" required>
+            <button type="button" class="cms-password-toggle-btn" id="cms-password-toggle-btn" aria-label="Show password" title="Show password">
+              <svg class="eye-icon eye-show" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="eye-icon eye-hide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" id="cms-login-submit" class="cms-btn cms-btn-primary cms-btn-block">Unlock Editor</button>
+        <div id="cms-login-error" style="color: #ef4444; font-size: 0.8125rem; margin-top: 12px; text-align: center;"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="cms-studio-backdrop" id="cms-studio-backdrop" aria-hidden="true">
+    <div class="cms-panel" id="cms-editor-panel" role="dialog" aria-modal="true" aria-label="CMS Studio">
+      <div class="cms-panel-header">
+        <div class="cms-header-top-row">
+          <div class="cms-panel-title-box">
+            <h3 style="font-size: 1.1rem; font-weight: 600; margin: 0;">CMS Studio</h3>
+            <span class="cms-live-badge">Live Edit</span>
+            <span class="cms-shortcut-tag">Alt + Y</span>
+          </div>
+          <button class="cms-modal-close-studio" id="cms-close-drawer-btn" aria-label="Close CMS Studio" title="Close CMS Studio (Esc)">&times;</button>
+        </div>
+        <div class="cms-studio-tabs-row" id="cms-studio-tabs-container"></div>
+      </div>
+      <div class="cms-panel-body" id="cms-panel-body"></div>
+      <div class="cms-panel-footer">
+        <button id="cms-reset-btn" class="cms-btn cms-btn-danger">Reset Defaults</button>
+        <div style="display: flex; gap: 8px;">
+          <button id="cms-logout-btn" class="cms-btn cms-btn-secondary">Logout</button>
+          <button id="cms-save-btn" class="cms-btn cms-btn-primary">Save &amp; Publish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cms-toast-container" id="cms-toast-container" aria-live="polite"></div>
+
+  <!-- Client JavaScript Modules -->
+  <script src="./js/theme.js"></script>
+  <script src="./js/cursor.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/components.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/cms.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="p3Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181c" />
+      <stop offset="100%" stop-color="#0e0e12" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#p3Grad)" />
+  <rect width="598" height="358" x="1" y="1" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+  
+  <g transform="translate(50, 40)">
+    <!-- Dashboard Mockup -->
+    <rect width="500" height="280" rx="12" fill="#111114" stroke="rgba(255,255,255,0.08)" />
+    
+    <!-- Top Stat Row -->
+    <rect x="24" y="24" width="138" height="60" rx="8" fill="#18181c" />
+    <text x="36" y="44" fill="#a1a1aa" font-family="system-ui" font-size="11">TOTAL TRAFFIC</text>
+    <text x="36" y="68" fill="#ffffff" font-family="system-ui" font-size="18" font-weight="700">148.2k</text>
+
+    <rect x="180" y="24" width="138" height="60" rx="8" fill="#18181c" />
+    <text x="192" y="44" fill="#a1a1aa" font-family="system-ui" font-size="11">AVG LATENCY</text>
+    <text x="192" y="68" fill="#ffffff" font-family="system-ui" font-size="18" font-weight="700">18 ms</text>
+
+    <rect x="336" y="24" width="138" height="60" rx="8" fill="#18181c" />
+    <text x="348" y="44" fill="#a1a1aa" font-family="system-ui" font-size="11">ACCURACY</text>
+    <text x="348" y="68" fill="#ffffff" font-family="system-ui" font-size="18" font-weight="700">99.98%</text>
+
+    <!-- Wave Chart -->
+    <path d="M 24 210 Q 100 130, 180 180 T 320 140 T 476 110" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="3" />
+    <!-- Chart Fill Area -->
+    <path d="M 24 210 Q 100 130, 180 180 T 320 140 T 476 110 L 476 250 L 24 250 Z" fill="rgba(255,255,255,0.04)" />
+  </g>
+</svg>

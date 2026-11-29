@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Theme Variables & Mode Definitions (Light & Dark)
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  /* Core Theme Colors */
+  --bg: #000000;
+  --bg-subtle: #08080a;
+  --surface: #111113;
+  --surface-hover: #18181b;
+  --surface-2: #1a1a1e;
+  --surface-nav: rgba(18, 18, 20, 0.85);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(255, 255, 255, 0.25);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+
+  /* Typography Colors */
+  --text: #ffffff;
+  --text-muted: #a1a1aa;
+  --text-dim: #71717a;
+
+  /* Accent Color (Overridden dynamically via CMS content) */
+  --accent: #ffffff;
+  --accent-rgb: 255, 255, 255;
+  --accent-text: #000000;
+
+  /* Elevation, Shadows & Glows */
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.8);
+  --hero-glow: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06), transparent 70%);
+  --profile-filter: grayscale(100%) contrast(1.08) brightness(0.96);
+  --profile-filter-hover: grayscale(75%) contrast(1.1);
+
+  /* Interactive Elements */
+  --btn-primary-bg: #ffffff;
+  --btn-primary-text: #000000;
+  --btn-outline-hover-bg: #ffffff;
+  --btn-outline-hover-text: #000000;
+  --input-bg: #08080a;
+  --modal-bg: #111114;
+  --scroll-thumb: #27272a;
+  --scroll-thumb-hover: #3f3f46;
+
+  /* Site Monogram Logo Variables */
+  --logo-mark-size: 42px;
+  --logo-radius: 50%;
+  --logo-font-family: 'Poppins', sans-serif;
+  --logo-font-size: 17px;
+  --logo-font-weight: 700;
+  --logo-letter-spacing: 1px;
+  --logo-color: #ffffff;
+  --logo-bg: #1a1a1e;
+  --logo-border-color: rgba(255, 255, 255, 0.15);
+  --logo-border-width: 1px;
+
+  /* Radiant Glow Cursor Effect (#e7d5ef default - MEDIUM preset: radius 125px / size 250px) */
+  --cursor-glow-color: #e7d5ef;
+  --cursor-glow-opacity: 0.45;
+  --cursor-glow-size: 250px;
+  --cursor-glow-blur: 35px;
+}
+
+[data-theme="light"] {
+  /* Core Theme Colors (Brand Lavender #E6E6FA) */
+  --bg: #E6E6FA;
+  --bg-subtle: #dedef6;
+  --surface: #E6E6FA;
+  --surface-hover: #dedef7;
+  --surface-2: #D8D8F5; /* Deeper lavender for tags, pills & badges */
+  --surface-nav: rgba(230, 230, 250, 0.88);
+  --border: rgba(0, 0, 0, 0.12);
+  --border-hover: rgba(0, 0, 0, 0.28);
+  --border-subtle: rgba(0, 0, 0, 0.08);
+
+  /* Typography Colors (Minimum 4.5:1 contrast against lavender #E6E6FA) */
+  --text: #1a1a2e;       /* Contrast ratio: ~14.5:1 */
+  --text-muted: #4b4b63; /* Contrast ratio: ~6.5:1 */
+  --text-dim: #60607a;
+
+  /* Accent Color (Light mode accent) */
+  --accent: #5b21b6;
+  --accent-rgb: 91, 33, 182;
+  --accent-text: #ffffff;
+
+  /* Soft Shadows (No harsh glow in light mode) */
+  --shadow-sm: 0 4px 12px rgba(75, 75, 99, 0.06);
+  --shadow-md: 0 10px 24px rgba(75, 75, 99, 0.1);
+  --shadow-lg: 0 20px 40px rgba(75, 75, 99, 0.14);
+  --hero-glow: radial-gradient(circle at 50% 0%, rgba(91, 33, 182, 0.05), transparent 70%);
+  --profile-filter: none;
+  --profile-filter-hover: none;
+
+  /* Interactive Elements */
+  --btn-primary-bg: #1a1a2e;
+  --btn-primary-text: #ffffff;
+  --btn-outline-hover-bg: #1a1a2e;
+  --btn-outline-hover-text: #ffffff;
+  --input-bg: #f3f3fd;
+  --modal-bg: #ececfb;
+  --scroll-thumb: #bebee2;
+  --scroll-thumb-hover: #a5a5d1;
+
+  /* Site Monogram Logo Variables (Light mode: lavender badge surface) */
+  --logo-mark-size: 42px;
+  --logo-radius: 50%;
+  --logo-font-family: 'Poppins', sans-serif;
+  --logo-font-size: 17px;
+  --logo-font-weight: 700;
+  --logo-letter-spacing: 1px;
+  --logo-color: #1a1a2e;
+  --logo-bg: #D8D8F5;
+  --logo-border-color: rgba(0, 0, 0, 0.15);
+  --logo-border-width: 1px;
+
+  /* Radiant Glow Cursor Effect */
+  --cursor-glow-color: #7c3aed;
+  --cursor-glow-opacity: 0.35;
+  --cursor-glow-size: 250px;
+  --cursor-glow-blur: 35px;
+}
+
+/* Smooth Theme Switching Transition (0.3s) */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+  transition-delay: 0s !important;
+}

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: yamini-portfolio
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/server.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD_HASH
+        value: $2b$10$w3U6vE1k7.5Mv01iU6E3m.r6o93Hw6n3nFk9Wf6aFp9v2P9Z0q1e
+      - key: ALLOWED_ORIGIN
+        value: "*"

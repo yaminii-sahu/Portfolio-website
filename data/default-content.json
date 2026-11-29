@@ -1,0 +1,558 @@
+{
+  "siteSettings": {
+    "name": "Yamini Sahu",
+    "title": "Front-End Developer & Designer",
+    "tagline": "Crafting clean, accessible, and high-performance digital experiences with pixel perfection and modern web technologies.",
+    "logo": "/assets/logo.png",
+    "favicon": "/assets/logo.png",
+    "theme": "system",
+    "themeDefaults": {
+      "defaultTheme": "system",
+      "accentColorDark": "#ffffff",
+      "accentColorLight": "#5b21b6"
+    },
+    "accentColors": {
+      "dark": "#ffffff",
+      "light": "#5b21b6"
+    },
+    "socialLinks": {
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com",
+      "instagram": "https://instagram.com"
+    },
+    "resumeUrl": "",
+    "cvUrl": "",
+    "contactEmail": "yaminisahu1302@gmail.com",
+    "contactPhone": "",
+    "contactLocation": "Bhilai (Dist: DURG) Chhattisgarh",
+    "pageTitles": {
+      "home": "Yamini Sahu — Front-End Developer & Designer",
+      "services": "Services — Yamini Sahu | Front-End Engineering & UI/UX",
+      "about": "About Me — Yamini Sahu | Background & Philosophy",
+      "skills": "Skills & Capabilities — Yamini Sahu | Technologies & Tools",
+      "projects": "Featured Projects — Yamini Sahu | Portfolio Showcase",
+      "contact": "Contact — Let's Talk | Yamini Sahu"
+    },
+    "metaDescriptions": {
+      "home": "Crafting clean, accessible, and high-performance digital experiences with pixel perfection and modern web technologies.",
+      "services": "Explore tailored creative and engineering services including UI/UX design, frontend architecture, and design systems.",
+      "about": "Learn more about Yamini Sahu's journey, engineering philosophy, approach to digital products, and career timeline.",
+      "skills": "A comprehensive overview of frontend proficiencies, design competencies, and development toolkits.",
+      "projects": "A curated collection of web applications, design systems, and interaction experiments.",
+      "contact": "Get in touch for project inquiries, freelance collaborations, or engineering consultations."
+    },
+    "logoConfig": {
+      "text": "YS",
+      "fontFamily": "Poppins, sans-serif",
+      "size": 42,
+      "fontSize": 17,
+      "fontWeight": "700",
+      "letterSpacing": 1,
+      "color": "",
+      "bgColor": "",
+      "borderColor": "",
+      "borderWidth": 1,
+      "borderRadius": 50
+    }
+  },
+  "theme": {
+    "defaultTheme": "system",
+    "accentColorDark": "#ffffff",
+    "accentColorLight": "#5b21b6",
+    "fontFamily": "Poppins, sans-serif",
+    "cursorGlow": {
+      "enabled": true,
+      "preset": "MEDIUM",
+      "color": "#e7d5ef",
+      "size": 250,
+      "opacity": 0.45,
+      "blur": 35
+    },
+    "cursorGlowColor": "#e7d5ef",
+    "cursorGlowEnabled": true
+  },
+  "navigation": [
+    {
+      "id": "home",
+      "label": "Home",
+      "path": "/",
+      "visible": true,
+      "visibleInNav": true,
+      "order": 1
+    },
+    {
+      "id": "services",
+      "label": "Services",
+      "path": "/services",
+      "visible": true,
+      "visibleInNav": true,
+      "order": 2
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "path": "/about",
+      "visible": true,
+      "visibleInNav": true,
+      "order": 3
+    },
+    {
+      "id": "skills",
+      "label": "Skills",
+      "path": "/skills",
+      "visible": true,
+      "visibleInNav": true,
+      "order": 4
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "path": "/projects",
+      "visible": true,
+      "visibleInNav": true,
+      "order": 5
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "path": "/contact",
+      "visible": false,
+      "visibleInNav": false,
+      "order": 6
+    }
+  ],
+  "services": [
+    {
+      "id": "srv-1",
+      "title": "UI/UX Website Design",
+      "description": "Designing intuitive, user-centric interfaces and interactive prototypes that elevate brand perception and simplify user journeys.",
+      "tags": [
+        "Figma",
+        "Wireframing"
+      ],
+      "deliverables": [
+        "Interactive Prototypes",
+        "Wireframes & User Flows",
+        "Component Libraries",
+        "WCAG AA Audits"
+      ]
+    },
+    {
+      "id": "srv-2",
+      "title": "Frontend Development",
+      "description": "Building high-performance, responsive web interfaces with clean semantic code, modern CSS architecture, and smooth interactions.",
+      "tags": [
+        "HTML/CSS",
+        "JavaScript"
+      ],
+      "deliverables": [
+        "Responsive SPA Architecture",
+        "Fluid Animations (60fps)",
+        "Cross-Browser Compatibility",
+        "Optimized Core Web Vitals"
+      ]
+    },
+    {
+      "id": "srv-3",
+      "title": "Performance & Responsiveness",
+      "description": "Optimizing page speed, Core Web Vitals, and ensuring seamless cross-device responsiveness across smartphones, tablets, and desktops.",
+      "tags": [
+        "Web Vitals",
+        "Optimization"
+      ],
+      "deliverables": [
+        "Core Web Vitals Audit",
+        "Mobile-First Responsiveness",
+        "Asset Compression",
+        "Render Performance Tuning"
+      ]
+    },
+    {
+      "id": "srv-4",
+      "title": "WordPress Implementation",
+      "description": "Developing custom responsive WordPress themes, headless setups, and tailored content structures with clean maintainability.",
+      "tags": [
+        "Custom Themes",
+        "CMS"
+      ],
+      "deliverables": [
+        "Custom Theme Development",
+        "Gutenberg Blocks",
+        "Headless CMS Setup",
+        "Plugin & Security Audits"
+      ]
+    }
+  ],
+  "approach": [
+    {
+      "id": "app-1",
+      "number": "01",
+      "step": "01",
+      "title": "Discovery & Architecture",
+      "text": "Deep-diving into problem statements, defining user personas, and crafting architectural component systems before writing code.",
+      "description": "Deep-diving into problem statements, defining user personas, and crafting architectural component systems before writing code."
+    },
+    {
+      "id": "app-2",
+      "number": "02",
+      "step": "02",
+      "title": "Engineering & Craft",
+      "text": "Writing semantic, performant, and type-safe front-end code with clean separations of concerns and modular components.",
+      "description": "Writing semantic, performant, and type-safe front-end code with clean separations of concerns and modular components."
+    },
+    {
+      "id": "app-3",
+      "number": "03",
+      "step": "03",
+      "title": "Refinement & Polish",
+      "text": "Benchmarking Core Web Vitals, testing across viewport breakpoints, ensuring AA accessibility, and perfecting micro-delights.",
+      "description": "Benchmarking Core Web Vitals, testing across viewport breakpoints, ensuring AA accessibility, and perfecting micro-delights."
+    }
+  ],
+  "stats": [
+    {
+      "id": "stat-1",
+      "label": "Years of Experience",
+      "value": "04+"
+    },
+    {
+      "id": "stat-2",
+      "label": "Projects Completed",
+      "value": "35+"
+    },
+    {
+      "id": "stat-3",
+      "label": "Clients Served",
+      "value": "20+"
+    }
+  ],
+  "skillGroups": [
+    {
+      "id": "group-1",
+      "groupName": "Core Skills",
+      "tags": [
+        "Semantic HTML5",
+        "Modern CSS3 / SCSS",
+        "JavaScript (ES6+)",
+        "Responsive Web Design",
+        "Web Accessibility (a11y)"
+      ]
+    },
+    {
+      "id": "group-2",
+      "groupName": "Frontend Tech",
+      "tags": [
+        "CSS Variables & Layouts",
+        "DOM Manipulation",
+        "REST APIs & Fetch",
+        "Single Page Architecture",
+        "Cross-Browser Compatibility"
+      ]
+    },
+    {
+      "id": "group-3",
+      "groupName": "Design Tools",
+      "tags": [
+        "Figma & FigJam",
+        "Wireframing & Prototyping",
+        "Design Tokens",
+        "Typography & Hierarchy",
+        "Color Theory & Contrast"
+      ]
+    },
+    {
+      "id": "group-4",
+      "groupName": "Tools & Interaction",
+      "tags": [
+        "Git & GitHub",
+        "Chrome DevTools",
+        "Performance Audits",
+        "WordPress Development",
+        "Micro-Interactions"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill-1",
+      "category": "Core Skills",
+      "items": [
+        "Semantic HTML5",
+        "Modern CSS3 / SCSS",
+        "JavaScript (ES6+)",
+        "Responsive Web Design",
+        "Web Accessibility (a11y)"
+      ],
+      "proficiency": 95
+    },
+    {
+      "id": "skill-2",
+      "category": "Frontend Tech",
+      "items": [
+        "CSS Variables & Layouts",
+        "DOM Manipulation",
+        "REST APIs & Fetch",
+        "Single Page Architecture",
+        "Cross-Browser Compatibility"
+      ],
+      "proficiency": 92
+    },
+    {
+      "id": "skill-3",
+      "category": "Design Tools",
+      "items": [
+        "Figma & FigJam",
+        "Wireframing & Prototyping",
+        "Design Tokens",
+        "Typography & Hierarchy",
+        "Color Theory & Contrast"
+      ],
+      "proficiency": 88
+    },
+    {
+      "id": "skill-4",
+      "category": "Tools & Interaction",
+      "items": [
+        "Git & GitHub",
+        "Chrome DevTools",
+        "Performance Audits",
+        "WordPress Development",
+        "Micro-Interactions"
+      ],
+      "proficiency": 90
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "title": "Aura Design System",
+      "category": "Design Systems",
+      "summary": "An enterprise-grade, accessible design system and component showcase with dark/light theming tokens, live documentation, and keyboard navigation.",
+      "description": "Aura was developed to bridge the divide between design tokens in Figma and zero-runtime CSS properties in code. It contains over 40 accessible components tested to WCAG 2.1 AA specifications with comprehensive interactive documentation.",
+      "image": "/assets/project-1.svg",
+      "gallery": [
+        "/assets/project-1.svg"
+      ],
+      "tags": [
+        "Design System",
+        "CSS Architecture",
+        "Figma Tokens"
+      ],
+      "liveUrl": "https://example.com/aura",
+      "githubUrl": "https://github.com/example/aura",
+      "client": "Aura Labs Inc.",
+      "role": "Lead System Architect",
+      "year": "2024",
+      "featured": true,
+      "challenges": "Synchronizing Figma design tokens automatically with CSS custom variables without adding build-step bloat.",
+      "solution": "Developed a streamlined token mapping schema and fluid typography clamps that scale seamlessly across device viewports."
+    },
+    {
+      "id": "proj-2",
+      "title": "Minimalist Studio Showcase",
+      "category": "Interaction",
+      "summary": "A high-performance portfolio platform featuring custom smooth scroll choreography, WebGL canvas effects, and sub-1s load times.",
+      "description": "Built for a boutique creative agency, this portfolio features buttery-smooth scroll interactions, generative vector backgrounds, and a sub-100KB initial payload footprint.",
+      "image": "/assets/project-2.svg",
+      "gallery": [
+        "/assets/project-2.svg"
+      ],
+      "tags": [
+        "Modern JS",
+        "Scroll Driven",
+        "Performance"
+      ],
+      "liveUrl": "https://example.com/studio",
+      "githubUrl": "https://github.com/example/studio",
+      "client": "Studio 26 Creative",
+      "role": "Creative Developer",
+      "year": "2024",
+      "featured": true,
+      "challenges": "Ensuring fluid 60 FPS transitions while rendering responsive geometric elements across low-powered mobile devices.",
+      "solution": "Utilized CSS transform-composited layers and passive IntersectionObserver ticks, eliminating main thread jank entirely."
+    },
+    {
+      "id": "proj-3",
+      "title": "Pulse Analytics Dashboard",
+      "category": "Web Apps",
+      "summary": "Real-time analytics dashboard with interactive data charts, filter controls, responsive telemetry cards, and zero external framework overhead.",
+      "description": "A responsive operational dashboard displaying continuous real-time telemetry metrics with interactive SVG graphs, date-range filters, and configurable alert triggers.",
+      "image": "/assets/project-3.svg",
+      "gallery": [
+        "/assets/project-3.svg"
+      ],
+      "tags": [
+        "SVG Charts",
+        "CSS Grid",
+        "REST API"
+      ],
+      "liveUrl": "https://example.com/pulse",
+      "githubUrl": "https://github.com/example/pulse",
+      "client": "Pulse Analytics",
+      "role": "Full-Stack Frontend Engineer",
+      "year": "2023",
+      "featured": true,
+      "challenges": "Rendering large datasets and live chart streams smoothly without external heavy visualization libraries.",
+      "solution": "Built custom SVG path interpolation utilities and virtualized tables that render only visible rows."
+    }
+  ],
+  "messages": [],
+  "profile": {
+    "name": "Yamini Sahu",
+    "initials": "YS",
+    "title": "Front-End Developer & Designer",
+    "greeting": "I am Yamini Sahu",
+    "tagline": "Crafting clean, accessible, and high-performance digital experiences with pixel perfection and modern web technologies.",
+    "avatarUrl": "/uploads/yaminisahu.jpeg",
+    "avatarUrlDark": "/uploads/yaminisahu.jpeg",
+    "avatarUrlLight": "/uploads/yaminisahu.jpeg",
+    "resumeUrl": "",
+    "resumeButtonText": "Download Resume",
+    "cvUrl": "",
+    "cvButtonText": "Download CV",
+    "availableForHire": true,
+    "availabilityText": "Available for new projects",
+    "socialLinks": {
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com",
+      "instagram": "https://instagram.com",
+      "email": "yaminisahu1302@gmail.com"
+    }
+  },
+  "about": {
+    "heading": "About Me",
+    "subheading": "Passion for clean code, deliberate design, and delightful user experiences.",
+    "bio": "I am Yamini Sahu, a dedicated front-end developer and designer with over 4 years of experience building refined digital experiences. My journey sits at the intersection of aesthetic intuition and rigorous engineering discipline. I obsess over micro-details—from 60fps animations and fluid typographic scales to accessible keyboard flows and lightweight payload sizes. When I'm not writing code, I explore typography and creative tech.",
+    "approach": [
+      {
+        "step": "01",
+        "title": "Discovery & Architecture",
+        "description": "Deep-diving into problem statements, defining user personas, and crafting architectural component systems before writing code."
+      },
+      {
+        "step": "02",
+        "title": "Engineering & Craft",
+        "description": "Writing semantic, performant, and type-safe front-end code with clean separations of concerns and modular components."
+      },
+      {
+        "step": "03",
+        "title": "Refinement & Polish",
+        "description": "Benchmarking Core Web Vitals, testing across viewport breakpoints, ensuring AA accessibility, and perfecting micro-delights."
+      }
+    ],
+    "timeline": [
+      {
+        "year": "2023 — Present",
+        "role": "Senior Frontend Engineer & Designer",
+        "company": "Studio Nova",
+        "description": "Leading design system architecture and high-performance client projects across web and mobile viewports."
+      },
+      {
+        "year": "2021 — 2023",
+        "role": "Frontend Developer",
+        "company": "Apex Interactive",
+        "description": "Engineered responsive web applications and interactive client dashboards with modern CSS and vanilla JavaScript."
+      },
+      {
+        "year": "2019 — 2021",
+        "role": "B.S. in Computer Science & Design",
+        "company": "University of Technology",
+        "description": "Graduated with honors focusing on Human-Computer Interaction, web accessibility, and algorithmic performance."
+      }
+    ],
+    "stats": [
+      {
+        "id": "stat-1",
+        "value": "04+",
+        "label": "Years of Experience"
+      },
+      {
+        "id": "stat-2",
+        "value": "35+",
+        "label": "Projects Completed"
+      },
+      {
+        "id": "stat-3",
+        "value": "20+",
+        "label": "Clients Served"
+      }
+    ],
+    "showStats": true
+  },
+  "pagesSeo": {
+    "home": {
+      "title": "Yamini Sahu — Front-End Developer & Designer",
+      "description": "Crafting clean, accessible, and high-performance digital experiences with pixel perfection and modern web technologies.",
+      "ogTitle": "Yamini Sahu — Front-End Developer & Designer"
+    },
+    "services": {
+      "title": "Services — Yamini Sahu | Front-End Engineering & UI/UX",
+      "description": "Explore tailored creative and engineering services including UI/UX design, frontend architecture, and design systems.",
+      "ogTitle": "Services — Yamini Sahu"
+    },
+    "about": {
+      "title": "About Me — Yamini Sahu | Background, Timeline & Approach",
+      "description": "Learn more about Yamini Sahu's journey, engineering philosophy, approach to digital products, and career timeline.",
+      "ogTitle": "About Me — Yamini Sahu"
+    },
+    "skills": {
+      "title": "Skills & Capabilities — Yamini Sahu | Technologies & Tooling",
+      "description": "A comprehensive overview of frontend proficiencies, design competencies, and development toolkits.",
+      "ogTitle": "Skills & Capabilities — Yamini Sahu"
+    },
+    "projects": {
+      "title": "Featured Projects — Yamini Sahu | Portfolio Showcase",
+      "description": "A curated collection of web applications, design systems, and interaction experiments.",
+      "ogTitle": "Featured Projects — Yamini Sahu"
+    },
+    "projectDetail": {
+      "title": "Project Details — Yamini Sahu",
+      "description": "In-depth case study, tech stack breakdown, and live demos.",
+      "ogTitle": "Project Details — Yamini Sahu"
+    },
+    "contact": {
+      "title": "Contact — Let's Talk | Yamini Sahu",
+      "description": "Get in touch for project inquiries, freelance collaborations, or engineering consultations.",
+      "ogTitle": "Contact — Yamini Sahu"
+    }
+  },
+  "sectionsVisibility": {
+    "hero": true,
+    "services": true,
+    "about": true,
+    "skills": true,
+    "projects": true,
+    "contact": true,
+    "stats": true
+  },
+  "toolsList": [
+    "VS Code",
+    "Figma",
+    "Git",
+    "GitHub",
+    "Chrome DevTools",
+    "WordPress",
+    "Postman",
+    "Lighthouse",
+    "Vercel",
+    "Node.js"
+  ],
+  "projectCategories": [
+    "All",
+    "Web Apps",
+    "Design Systems",
+    "Interaction"
+  ],
+  "contact": {
+    "heading": "Let's Talk",
+    "subheading": "Have a project in mind, an opportunity to discuss, or just want to connect? My inbox is always open.",
+    "email": "yaminisahu1302@gmail.com",
+    "location": "Bhilai (Dist: DURG) Chhattisgarh",
+    "formHeading": "Send a Message",
+    "formButtonText": "Send Message"
+  },
+  "footer": {
+    "text": "© Yamini Sahu. All rights reserved.",
+    "subtext": "Designed & coded with attention to every pixel and keystroke."
+  }
+}

@@ -1,0 +1,24 @@
+services:
+  portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: yamini-portfolio:latest
+    container_name: yamini-portfolio
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - ADMIN_PASSWORD_HASH=$2b$10$w3U6vE1k7.5Mv01iU6E3m.r6o93Hw6n3nFk9Wf6aFp9v2P9Z0q1e
+      - JWT_SECRET=portfolio_super_secure_jwt_secret_change_me_in_prod
+      - SESSION_SECRET=portfolio_session_cookie_secret_key_prod
+      - ALLOWED_ORIGIN=http://localhost:3000
+    volumes:
+      - portfolio_data:/app/server/data
+      - portfolio_uploads:/app/uploads
+
+volumes:
+  portfolio_data:
+  portfolio_uploads:

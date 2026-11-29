@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="100%" height="100%">
+  <defs>
+    <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a2a2a" />
+      <stop offset="100%" stop-color="#141414" />
+    </linearGradient>
+    <linearGradient id="accentGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.8" />
+    </linearGradient>
+    <radialGradient id="headGlow" cx="50%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#3d3d3d" />
+      <stop offset="100%" stop-color="#1a1a1a" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="400" height="480" rx="24" fill="url(#avatarGrad)" />
+  <rect width="398" height="478" x="1" y="1" rx="23" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2" />
+
+  <!-- Abstract Developer Silhouette Cut-out -->
+  <g transform="translate(0, 20)">
+    <!-- Ambient Halo Glow behind head -->
+    <circle cx="200" cy="180" r="110" fill="url(#accentGlow)" />
+
+    <!-- Head / Hair Silhouette -->
+    <path d="M140 180 C140 115 160 85 200 85 C240 85 260 115 260 180 C260 215 240 240 200 240 C160 240 140 215 140 180 Z" fill="url(#headGlow)" filter="drop-shadow(0 10px 20px rgba(0,0,0,0.8))" />
+
+    <!-- Shoulders & Torso -->
+    <path d="M70 420 C75 315 120 280 170 270 L200 295 L230 270 C280 280 325 315 330 420 Z" fill="#202020" stroke="rgba(255,255,255,0.05)" stroke-width="2" />
+
+    <!-- Minimal Neck -->
+    <path d="M185 220 L215 220 L212 280 L188 280 Z" fill="#1c1c1c" />
+
+    <!-- Stylish Minimalist Glasses/Accents -->
+    <line x1="175" y1="165" x2="225" y2="165" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round" />
+    <circle cx="178" cy="165" r="14" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" />
+    <circle cx="222" cy="165" r="14" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" />
+  </g>
+
+  <!-- Modern Grid Texture Overlay -->
+  <g stroke="rgba(255,255,255,0.03)" stroke-width="1">
+    <line x1="0" y1="80" x2="400" y2="80" />
+    <line x1="0" y1="160" x2="400" y2="160" />
+    <line x1="0" y1="240" x2="400" y2="240" />
+    <line x1="0" y1="320" x2="400" y2="320" />
+    <line x1="0" y1="400" x2="400" y2="400" />
+    <line x1="80" y1="0" x2="80" y2="480" />
+    <line x1="160" y1="0" x2="160" y2="480" />
+    <line x1="240" y1="0" x2="240" y2="480" />
+    <line x1="320" y1="0" x2="320" y2="480" />
+  </g>
+
+  <!-- Bottom Badge: Grayscale Profile -->
+  <rect x="24" y="420" width="352" height="36" rx="8" fill="#111111" stroke="rgba(255,255,255,0.08)" />
+  <circle cx="44" cy="438" r="4" fill="#00ff9d" />
+  <text x="60" y="443" fill="#888888" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Yamini Sahu • Front-End Engineer &amp; Designer</text>
+</svg>
