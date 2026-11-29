@@ -7,7 +7,7 @@
 const express = require('express');
 const router = express.Router();
 const { requireAuth, contactRateLimiter } = require('../middleware/auth');
-const { CONTENT_FILE, readJsonFile, writeJsonFile } = require('../config');
+const storage = require('../services/storage');
 
 // Safe optional import of nodemailer
 let nodemailer = null;
@@ -102,13 +102,13 @@ router.post('/', contactRateLimiter, async (req, res) => {
       read: false
     };
 
-    // Load content.json, prepend message, and write back atomically
-    const content = readJsonFile(CONTENT_FILE);
+    // Load content via storage adapter, prepend message, and persist
+    const content = await storage.getContent();
     if (!Array.isArray(content.messages)) {
       content.messages = [];
     }
     content.messages.unshift(cleanMessage);
-    writeJsonFile(CONTENT_FILE, content);
+    await storage.saveContent(content);
 
     // Trigger optional email notification in background (non-blocking)
     sendEmailNotification(cleanMessage).catch(() => {});
@@ -127,9 +127,9 @@ router.post('/', contactRateLimiter, async (req, res) => {
  * GET /api/messages (and /api/contact/messages)
  * Admin only: Returns all received contact inquiries.
  */
-router.get(['/messages', '/'], requireAuth, (req, res) => {
+router.get(['/messages', '/'], requireAuth, async (req, res) => {
   try {
-    const content = readJsonFile(CONTENT_FILE);
+    const content = await storage.getContent();
     const messages = Array.isArray(content.messages) ? content.messages : [];
     return res.json(messages);
   } catch (err) {
@@ -142,10 +142,10 @@ router.get(['/messages', '/'], requireAuth, (req, res) => {
  * PATCH /api/messages/:id (and /api/contact/messages/:id)
  * Admin only: Marks a message as read.
  */
-router.patch(['/messages/:id', '/:id'], requireAuth, (req, res) => {
+router.patch(['/messages/:id', '/:id'], requireAuth, async (req, res) => {
   try {
     const messageId = req.params.id;
-    const content = readJsonFile(CONTENT_FILE);
+    const content = await storage.getContent();
 
     if (!Array.isArray(content.messages)) {
       return res.status(404).json({ error: 'Message not found' });
@@ -157,7 +157,7 @@ router.patch(['/messages/:id', '/:id'], requireAuth, (req, res) => {
     }
 
     message.read = true;
-    writeJsonFile(CONTENT_FILE, content);
+    await storage.saveContent(content);
 
     return res.json({
       success: true,
@@ -174,10 +174,10 @@ router.patch(['/messages/:id', '/:id'], requireAuth, (req, res) => {
  * DELETE /api/messages/:id (and /api/contact/messages/:id)
  * Admin only: Deletes a message by its ID.
  */
-router.delete(['/messages/:id', '/:id'], requireAuth, (req, res) => {
+router.delete(['/messages/:id', '/:id'], requireAuth, async (req, res) => {
   try {
     const messageId = req.params.id;
-    const content = readJsonFile(CONTENT_FILE);
+    const content = await storage.getContent();
 
     if (!Array.isArray(content.messages)) {
       return res.status(404).json({ error: 'Message not found' });
@@ -190,7 +190,7 @@ router.delete(['/messages/:id', '/:id'], requireAuth, (req, res) => {
       return res.status(404).json({ error: 'Message not found' });
     }
 
-    writeJsonFile(CONTENT_FILE, content);
+    await storage.saveContent(content);
 
     return res.json({
       success: true,

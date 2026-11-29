@@ -9,18 +9,17 @@ const path = require('path');
 const fs = require('fs');
 const https = require('https');
 const http = require('http');
-const { UPLOADS_DIR, DATA_FILE } = require('../config');
+const storage = require('../services/storage');
+const { UPLOADS_DIR } = require('../config');
 
 /**
  * Read current portfolio content
  */
 function getContent() {
   try {
-    if (fs.existsSync(DATA_FILE)) {
-      return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
-    }
+    return storage.getContentSync();
   } catch (err) {
-    console.error('[Document Route] Error reading content.json:', err);
+    console.error('[Document Route] Error reading content:', err);
   }
   return {};
 }

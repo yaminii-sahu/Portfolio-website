@@ -6,26 +6,8 @@ const multer = require('multer');
 const path = require('path');
 const { UPLOADS_DIR } = require('../config');
 
-// Storage configuration with sanitized naming
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, UPLOADS_DIR);
-  },
-  filename: function (req, file, cb) {
-    // Extract and lowercase extension
-    const ext = path.extname(file.originalname).toLowerCase();
-    
-    // Sanitize base filename: allow only alphanumeric characters, dashes, and underscores
-    const rawBase = path.basename(file.originalname, ext);
-    const safeBase = rawBase
-      .replace(/[^a-zA-Z0-9_-]/g, '_')
-      .replace(/_{2,}/g, '_')
-      .substring(0, 32);
-
-    const uniqueSuffix = `${Date.now()}-${Math.round(Math.random() * 1e6)}`;
-    cb(null, `${safeBase || 'upload'}-${uniqueSuffix}${ext}`);
-  }
-});
+// Memory storage preserves buffer for Vercel Blob, ImgBB, or local disk saving
+const storage = multer.memoryStorage();
 
 // Whitelist validator for image assets and PDF documents
 const fileFilter = (req, file, cb) => {

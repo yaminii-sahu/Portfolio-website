@@ -7,19 +7,23 @@
 const express = require('express');
 const router = express.Router();
 const projectsService = require('../services/projectsService');
+const storage = require('../services/storage');
 const { requireAuth } = require('../middleware/auth');
-const { CONTENT_FILE, readJsonFile, writeJsonFile } = require('../config');
 
 /**
  * GET /api/projects
  * Returns live/cached projects with GitHub data merged with CMS overrides.
  * Query param ?sync=true forces an immediate fresh fetch from GitHub.
+ * Sets Vercel Edge caching headers (s-maxage=600, stale-while-revalidate=1200).
  */
 router.get('/', async (req, res) => {
   try {
     const force = req.query.sync === 'true' || req.query.force === 'true';
     const result = await projectsService.getMergedProjects({ force });
     
+    // Vercel Edge Cache: cache at Edge for 10 minutes, serve stale up to 20 minutes while revalidating
+    res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=1200');
+
     return res.status(200).json({
       success: true,
       projects: result.projects,
@@ -48,6 +52,9 @@ router.post('/sync', async (req, res) => {
     projectsService.clearCache();
     const result = await projectsService.getMergedProjects({ force: true });
 
+    // Force non-cached response on manual sync
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+
     return res.status(200).json({
       success: true,
       message: 'Projects successfully synchronized with GitHub',
@@ -70,10 +77,10 @@ router.post('/sync', async (req, res) => {
  * PUT /api/projects/settings
  * Admin: Update GitHub sync settings (includePortfolioRepo, includeForks, etc.)
  */
-router.put('/settings', requireAuth, (req, res) => {
+router.put('/settings', requireAuth, async (req, res) => {
   try {
     const { includePortfolioRepo, includeForks, includeArchived } = req.body || {};
-    const content = readJsonFile(CONTENT_FILE);
+    const content = await storage.getContent();
     
     content.githubSettings = {
       includePortfolioRepo: Boolean(includePortfolioRepo),
@@ -81,7 +88,7 @@ router.put('/settings', requireAuth, (req, res) => {
       includeArchived: Boolean(includeArchived)
     };
 
-    writeJsonFile(CONTENT_FILE, content);
+    await storage.saveContent(content);
     projectsService.clearCache();
 
     return res.json({

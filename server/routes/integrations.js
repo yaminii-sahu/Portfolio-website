@@ -9,9 +9,7 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 const { requireAuth } = require('../middleware/auth');
-const { DATA_DIR, readJsonFile, writeJsonFile } = require('../config');
-
-const INTEGRATIONS_FILE = path.join(DATA_DIR, 'integrations.json');
+const storage = require('../services/storage');
 
 const DEFAULT_INTEGRATIONS = {
   imgbb: {
@@ -34,18 +32,14 @@ const DEFAULT_INTEGRATIONS = {
 };
 
 /**
- * Helper to safely read integrations configuration
+ * Helper to safely read integrations configuration via storage adapter
  */
-function getIntegrations() {
-  if (!fs.existsSync(INTEGRATIONS_FILE)) {
-    writeJsonFile(INTEGRATIONS_FILE, DEFAULT_INTEGRATIONS);
-    return JSON.parse(JSON.stringify(DEFAULT_INTEGRATIONS));
-  }
+async function getIntegrations() {
   try {
-    const data = readJsonFile(INTEGRATIONS_FILE);
+    const data = await storage.getIntegrations();
     return {
-      imgbb: { ...DEFAULT_INTEGRATIONS.imgbb, ...(data.imgbb || {}) },
-      firebase: { ...DEFAULT_INTEGRATIONS.firebase, ...(data.firebase || {}) }
+      imgbb: { ...DEFAULT_INTEGRATIONS.imgbb, ...(data?.imgbb || {}) },
+      firebase: { ...DEFAULT_INTEGRATIONS.firebase, ...(data?.firebase || {}) }
     };
   } catch (err) {
     console.error('[Integrations Read Error]', err);
@@ -54,15 +48,15 @@ function getIntegrations() {
 }
 
 /**
- * Helper to persist integrations configuration
+ * Helper to persist integrations configuration via storage adapter
  */
-function saveIntegrations(data) {
-  const current = getIntegrations();
+async function saveIntegrations(data) {
+  const current = await getIntegrations();
   const merged = {
     imgbb: { ...current.imgbb, ...(data.imgbb || {}) },
     firebase: { ...current.firebase, ...(data.firebase || {}) }
   };
-  writeJsonFile(INTEGRATIONS_FILE, merged);
+  await storage.saveIntegrations(merged);
   return merged;
 }
 
@@ -70,9 +64,9 @@ function saveIntegrations(data) {
  * GET /api/integrations
  * Admin only: Returns stored cloud API settings and verification status.
  */
-router.get('/', requireAuth, (req, res) => {
+router.get('/', requireAuth, async (req, res) => {
   try {
-    const integrations = getIntegrations();
+    const integrations = await getIntegrations();
     return res.json({
       success: true,
       integrations
@@ -87,10 +81,10 @@ router.get('/', requireAuth, (req, res) => {
  * POST /api/integrations
  * Admin only: Updates stored cloud API settings.
  */
-router.post('/', requireAuth, (req, res) => {
+router.post('/', requireAuth, async (req, res) => {
   try {
     const { imgbb, firebase } = req.body || {};
-    const updated = saveIntegrations({ imgbb, firebase });
+    const updated = await saveIntegrations({ imgbb, firebase });
 
     return res.json({
       success: true,

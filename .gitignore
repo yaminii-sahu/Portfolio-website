@@ -35,12 +35,13 @@ uploads/*
 !uploads/.gitkeep
 
 # ============================================================
-# Build Outputs
+# Build Outputs & Deployment Artifacts
 # ============================================================
 dist/
 build/
 .next/
 out/
+.vercel/
 
 # ============================================================
 # OS / Editor Noise

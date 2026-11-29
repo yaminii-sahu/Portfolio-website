@@ -7,9 +7,11 @@
 const https = require('https');
 const path = require('path');
 const fs = require('fs');
+const storage = require('./storage');
 const {
   DATA_DIR,
   CONTENT_FILE,
+  DEFAULT_CONTENT_FILE,
   readJsonFile,
   writeJsonFile
 } = require('../config');
@@ -204,6 +206,14 @@ function loadFallbackProjects() {
     } catch (_) {}
   }
 
+  // 3. Fallback to default-content.json (always tracked in Git)
+  try {
+    const defaultContent = readJsonFile(DEFAULT_CONTENT_FILE);
+    if (Array.isArray(defaultContent.projects) && defaultContent.projects.length > 0) {
+      return defaultContent.projects;
+    }
+  } catch (_) {}
+
   return [];
 }
 
@@ -273,13 +283,17 @@ async function getMergedProjects({ force = false } = {}) {
     }
   }
 
-  // Load CMS content to check for overrides and manual projects
+  // Load CMS content via storage adapter to check for overrides and manual projects
   let contentData = {};
   try {
-    if (fs.existsSync(CONTENT_FILE)) {
-      contentData = readJsonFile(CONTENT_FILE);
-    }
-  } catch (_) {}
+    contentData = await storage.getContent();
+  } catch (_) {
+    try {
+      if (fs.existsSync(CONTENT_FILE)) {
+        contentData = readJsonFile(CONTENT_FILE);
+      }
+    } catch (e) {}
+  }
 
   const cmsOverrides = contentData.projectOverrides || {};
   const cmsProjects = Array.isArray(contentData.projects) ? contentData.projects : [];

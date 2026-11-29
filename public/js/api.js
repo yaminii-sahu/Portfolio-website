@@ -710,7 +710,7 @@
       return cachedContent;
     }
 
-    // 1. Try local Express API endpoint
+    // 1. Try local / serverless Express API endpoint
     try {
       const response = await fetch('/api/content');
       if (response.ok) {
@@ -724,11 +724,11 @@
         return data;
       }
     } catch (e) {
-      // Primary fetch failed (likely file:/// protocol or different port)
+      // Primary fetch failed (likely file:/// protocol or offline)
     }
 
-    // 2. If opened via file:/// or different dev port, try localhost:3000
-    if (window.location.protocol === 'file:' || window.location.port !== '3000') {
+    // 2. If opened via file:/// protocol, try localhost:3000
+    if (window.location.protocol === 'file:') {
       try {
         const res3000 = await fetch('http://localhost:3000/api/content');
         if (res3000.ok) {
@@ -772,7 +772,7 @@
 
   async function saveContent(content) {
     let endpoint = '/api/content';
-    if (window.location.protocol === 'file:' || window.location.port !== '3000') {
+    if (window.location.protocol === 'file:') {
       endpoint = 'http://localhost:3000/api/content';
     }
 
@@ -806,7 +806,7 @@
 
   async function resetContent() {
     let endpoint = '/api/content/reset';
-    if (window.location.protocol === 'file:' || window.location.port !== '3000') {
+    if (window.location.protocol === 'file:') {
       endpoint = 'http://localhost:3000/api/content/reset';
     }
 
@@ -832,7 +832,7 @@
 
   async function uploadFile(file) {
     let endpoint = '/api/upload';
-    if (window.location.protocol === 'file:' || window.location.port !== '3000') {
+    if (window.location.protocol === 'file:') {
       endpoint = 'http://localhost:3000/api/upload';
     }
 
@@ -850,7 +850,7 @@
 
   async function getProjects({ force = false } = {}) {
     let endpoint = force ? '/api/projects?sync=true' : '/api/projects';
-    if (window.location.protocol === 'file:' || (window.location.port !== '3000' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')) {
+    if (window.location.protocol === 'file:') {
       endpoint = `http://localhost:3000${endpoint}`;
     }
 
@@ -873,7 +873,7 @@
 
   async function syncProjects() {
     let endpoint = '/api/projects/sync';
-    if (window.location.protocol === 'file:' || (window.location.port !== '3000' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')) {
+    if (window.location.protocol === 'file:') {
       endpoint = `http://localhost:3000${endpoint}`;
     }
 

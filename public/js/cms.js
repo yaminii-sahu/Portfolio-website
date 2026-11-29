@@ -25,7 +25,7 @@
   } catch (e) {}
 
   function getApiBaseUrl() {
-    if (window.location.protocol === 'file:' || (window.location.port !== '3000' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')) {
+    if (window.location.protocol === 'file:') {
       return 'http://localhost:3000';
     }
     return '';
@@ -514,7 +514,7 @@
             </div>
             <div class="cms-preview-url-pill" id="cms-preview-url-pill">
               <span class="cms-preview-lock-icon">🔒</span>
-              <span id="cms-preview-url-text">localhost:3000/</span>
+              <span id="cms-preview-url-text">preview/</span>
             </div>
             <div class="cms-preview-dimension-badge" id="cms-preview-dim-badge">Desktop (100% Fluid)</div>
             <button type="button" class="cms-preview-refresh-btn" id="cms-preview-refresh-btn" title="Reload Preview Frame">
@@ -597,7 +597,8 @@
 
     const targetPath = getPreviewUrlForPage(selectedPage);
     if (urlText) {
-      urlText.textContent = `localhost:3000${targetPath}`;
+      const displayHost = window.location.host || 'localhost:3000';
+      urlText.textContent = `${displayHost}${targetPath}`;
     }
 
     try {

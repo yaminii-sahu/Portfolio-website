@@ -7,11 +7,10 @@ const express = require('express');
 const router = express.Router();
 const { requireAuth } = require('../middleware/auth');
 const projectsService = require('../services/projectsService');
+const storage = require('../services/storage');
 const {
-  CONTENT_FILE,
   DEFAULT_CONTENT_FILE,
-  readJsonFile,
-  writeJsonFile
+  readJsonFile
 } = require('../config');
 
 /**
@@ -46,7 +45,7 @@ function sanitizeValue(val) {
  */
 router.get('/', async (req, res) => {
   try {
-    const content = readJsonFile(CONTENT_FILE);
+    const content = await storage.getContent();
     // Explicitly exclude private contact messages from public output
     const { messages, ...publicContent } = content;
 
@@ -58,6 +57,7 @@ router.get('/', async (req, res) => {
       }
     } catch (_) {}
 
+    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
     return res.json(publicContent);
   } catch (err) {
     console.error('[Content Fetch Error]', err);
@@ -70,7 +70,7 @@ router.get('/', async (req, res) => {
  * Admin only: Validates, sanitizes, and persists updated content.
  * Preserves existing messages so content edits do not wipe contact form inquiries.
  */
-router.put('/', requireAuth, (req, res) => {
+router.put('/', requireAuth, async (req, res) => {
   try {
     const newContent = req.body;
 
@@ -78,10 +78,10 @@ router.put('/', requireAuth, (req, res) => {
       return res.status(400).json({ error: 'Invalid payload: Root must be a valid JSON object' });
     }
 
-    // Preserve existing messages stored on the server
+    // Preserve existing messages stored on the server / KV
     let existingMessages = [];
     try {
-      const existing = readJsonFile(CONTENT_FILE);
+      const existing = await storage.getContent();
       if (Array.isArray(existing.messages)) {
         existingMessages = existing.messages;
       }
@@ -91,8 +91,8 @@ router.put('/', requireAuth, (req, res) => {
     const sanitizedContent = sanitizeValue(newContent);
     sanitizedContent.messages = existingMessages;
 
-    // Atomically persist content
-    writeJsonFile(CONTENT_FILE, sanitizedContent);
+    // Persist content via unified storage adapter (KV or local file)
+    await storage.saveContent(sanitizedContent);
     projectsService.clearCache();
 
     // Return the updated public content representation
@@ -110,21 +110,21 @@ router.put('/', requireAuth, (req, res) => {
 
 /**
  * POST /api/reset (and /api/content/reset)
- * Admin only: Resets content.json to seed defaults while preserving messages.
+ * Admin only: Resets content to seed defaults while preserving messages.
  */
-router.post(['/reset', '/api/reset'], requireAuth, (req, res) => {
+router.post(['/reset', '/api/reset'], requireAuth, async (req, res) => {
   try {
     const defaultContent = readJsonFile(DEFAULT_CONTENT_FILE);
 
     // Keep existing messages so inquiries are not lost on template reset
     try {
-      const current = readJsonFile(CONTENT_FILE);
+      const current = await storage.getContent();
       if (Array.isArray(current.messages)) {
         defaultContent.messages = current.messages;
       }
     } catch (_) {}
 
-    writeJsonFile(CONTENT_FILE, defaultContent);
+    await storage.saveContent(defaultContent);
 
     const { messages, ...publicResponse } = defaultContent;
     return res.json({

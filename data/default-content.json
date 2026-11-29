@@ -3,7 +3,19 @@
     "name": "Yamini Sahu",
     "title": "Front-End Developer & Designer",
     "tagline": "Crafting clean, accessible, and high-performance digital experiences with pixel perfection and modern web technologies.",
-    "logo": "/assets/logo.png",
+    "logo": {
+      "text": "YS",
+      "fontFamily": "Poppins, sans-serif",
+      "size": 42,
+      "fontSize": 17,
+      "fontWeight": "700",
+      "letterSpacing": 1,
+      "color": "",
+      "bgColor": "",
+      "borderColor": "",
+      "borderWidth": 1,
+      "borderRadius": 50
+    },
     "favicon": "/assets/logo.png",
     "theme": "system",
     "themeDefaults": {
@@ -20,8 +32,11 @@
       "linkedin": "https://linkedin.com",
       "instagram": "https://instagram.com"
     },
-    "resumeUrl": "",
-    "cvUrl": "",
+    "resumeUrl": "https://drive.google.com/file/d/1fuSgjlcZ5kSdXb_IhC-eLFno_hgqY7AG/view?usp=sharing",
+    "resumeFileName": "Yamini_Sahu_Resume.pdf",
+    "cvFilePath": "/uploads/Yamini_Sahu_Resume.pdf",
+    "cvUrl": "https://drive.google.com/file/d/1A8fdxlEqwiD20Y6QT3l-fIFpc7l4HyDT/view?usp=sharing",
+    "cvFileName": "Yamini_Sahu_CV.pdf",
     "contactEmail": "yaminisahu1302@gmail.com",
     "contactPhone": "",
     "contactLocation": "Bhilai (Dist: DURG) Chhattisgarh",
@@ -117,69 +132,138 @@
       "label": "Contact",
       "path": "/contact",
       "visible": false,
-      "visibleInNav": false,
+      "visibleInNav": true,
       "order": 6
     }
   ],
   "services": [
     {
-      "id": "srv-1",
-      "title": "UI/UX Website Design",
-      "description": "Designing intuitive, user-centric interfaces and interactive prototypes that elevate brand perception and simplify user journeys.",
-      "tags": [
-        "Figma",
-        "Wireframing"
-      ],
-      "deliverables": [
-        "Interactive Prototypes",
-        "Wireframes & User Flows",
-        "Component Libraries",
-        "WCAG AA Audits"
-      ]
-    },
-    {
       "id": "srv-2",
       "title": "Frontend Development",
-      "description": "Building high-performance, responsive web interfaces with clean semantic code, modern CSS architecture, and smooth interactions.",
+      "description": "Building responsive, interactive and visually polished websites with clean, maintainable frontend code.",
       "tags": [
         "HTML/CSS",
         "JavaScript"
       ],
       "deliverables": [
-        "Responsive SPA Architecture",
-        "Fluid Animations (60fps)",
+        "Responsive Web Interfaces",
+        "Interactive Animations",
         "Cross-Browser Compatibility",
+        "Mobile-First Development",
         "Optimized Core Web Vitals"
       ]
     },
     {
       "id": "srv-3",
-      "title": "Performance & Responsiveness",
-      "description": "Optimizing page speed, Core Web Vitals, and ensuring seamless cross-device responsiveness across smartphones, tablets, and desktops.",
+      "title": "Full-Stack Development",
+      "description": "Developing complete web applications with functional frontends, backend APIs and database integration.",
       "tags": [
-        "Web Vitals",
-        "Optimization"
+        "Python",
+        "FastAPI"
       ],
       "deliverables": [
-        "Core Web Vitals Audit",
-        "Mobile-First Responsiveness",
-        "Asset Compression",
-        "Render Performance Tuning"
+        "REST API Integration",
+        "Authentication Systems",
+        "Database Integration",
+        "Admin Dashboards"
+      ]
+    },
+    {
+      "id": "srv-1",
+      "title": "UI/UX Website Design",
+      "description": "Designing clean, modern and user-focused interfaces that turn ideas into engaging digital experiences.",
+      "tags": [
+        "Figma",
+        "UI Design",
+        "Prototypin"
+      ],
+      "deliverables": [
+        "Responsive Website Designs",
+        "Interactive  UI Components",
+        "Wireframes & User Flows",
+        "Dark / Light Theme Systems"
       ]
     },
     {
       "id": "srv-4",
-      "title": "WordPress Implementation",
-      "description": "Developing custom responsive WordPress themes, headless setups, and tailored content structures with clean maintainability.",
+      "title": "AI-Powered Applications",
+      "description": "Integrating AI into applications to create intelligent, automated and personalized digital experiences.",
       "tags": [
-        "Custom Themes",
-        "CMS"
+        "Python",
+        "LLMs",
+        "RAG",
+        "AI APIs"
       ],
       "deliverables": [
-        "Custom Theme Development",
-        "Gutenberg Blocks",
-        "Headless CMS Setup",
-        "Plugin & Security Audits"
+        "AI Chatbots & Assistants",
+        "AI API Integration",
+        "RAG-Based Applications",
+        "AI Workflow Automation"
+      ]
+    },
+    {
+      "id": "srv-1790778740043",
+      "title": "Flutter App Development",
+      "description": "Building modern cross-platform applications with responsive interfaces and practical application workflows.",
+      "tags": [
+        "Flutter",
+        "Dart",
+        "Firebase/API"
+      ],
+      "deliverables": [
+        "Cross-Platform Apps",
+        "Responsive App UI",
+        "API Integration",
+        "Offline-First Features"
+      ]
+    },
+    {
+      "id": "srv-1790778842602",
+      "title": "MS Office & Productivity",
+      "description": "Creating professional documents, presentations and spreadsheets that are organized, visually polished and easy to use.",
+      "tags": [
+        "MS Word",
+        "PowerPoint",
+        "Excel"
+      ],
+      "deliverables": [
+        "Professional PowerPoint Presentations",
+        "MS Word Documents & Reports",
+        "Excel Sheets & Data Organization",
+        "Templates & Document Formatting"
+      ]
+    },
+    {
+      "id": "srv-1790778996417",
+      "title": "Dashboard & CMS Development",
+      "description": "Building intuitive dashboards and custom CMS platforms that make it simple to manage content, users and application data.",
+      "tags": [
+        "React",
+        "JavaScript",
+        "REST APIs",
+        "Database"
+      ],
+      "deliverables": [
+        "Custom Admin Dashboards",
+        "Dynamic Content Management",
+        "User & Role Management",
+        "Data & Analytics Panels"
+      ]
+    },
+    {
+      "id": "srv-1790779091739",
+      "title": "Graphic Design",
+      "description": "Creating clean, engaging visual designs that help brands, products and ideas stand out across digital platforms.",
+      "tags": [
+        "Canva",
+        "Figma",
+        "Adobe"
+      ],
+      "deliverables": [
+        "Social Media Graphics",
+        "Posters & Promotional Designs",
+        "Logos & Brand Assets",
+        "Presentation & Marketing Graphics"
       ]
     }
   ],
@@ -188,9 +272,9 @@
       "id": "app-1",
       "number": "01",
       "step": "01",
-      "title": "Discovery & Architecture",
-      "text": "Deep-diving into problem statements, defining user personas, and crafting architectural component systems before writing code.",
-      "description": "Deep-diving into problem statements, defining user personas, and crafting architectural component systems before writing code."
+      "title": "Discover & Plan",
+      "text": "Understanding the idea, defining the goals, and planning the right solution before development begins. I focus on the problem, target users, required features, and overall project structure to create a clear direction.",
+      "description": "Understanding the idea, defining the goals, and planning the right solution before development begins. I focus on the problem, target users, required features, and overall project structure to create a clear direction."
     },
     {
       "id": "app-2",
@@ -277,75 +361,102 @@
       "id": "skill-1",
       "category": "Core Skills",
       "items": [
-        "Semantic HTML5",
-        "Modern CSS3 / SCSS",
-        "JavaScript (ES6+)",
-        "Responsive Web Design",
-        "Web Accessibility (a11y)"
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "UI/UX design",
+        "Graphic Design",
+        "Git/Github"
       ],
-      "proficiency": 95
+      "proficiency": 95,
+      "icon": "⚡"
     },
     {
       "id": "skill-2",
-      "category": "Frontend Tech",
+      "category": "Full-Stack Tech",
       "items": [
-        "CSS Variables & Layouts",
-        "DOM Manipulation",
+        "CSS",
+        "HTML",
         "REST APIs & Fetch",
-        "Single Page Architecture",
-        "Cross-Browser Compatibility"
+        "Database Integration",
+        "Python"
       ],
-      "proficiency": 92
+      "proficiency": 92,
+      "icon": "💻"
+    },
+    {
+      "id": "sk-1790789250362",
+      "category": "App Development",
+      "icon": "📱",
+      "proficiency": 90,
+      "items": [
+        "Flutter",
+        "Dart",
+        "Cross-Platform Development",
+        "Responsive App UI",
+        "API Integration",
+        "Offline-First Development"
+      ]
+    },
+    {
+      "id": "skill-4",
+      "category": "MS Office & Productivity",
+      "items": [
+        "Microsoft Word",
+        "Microsoft PowerPoint",
+        "Microsoft Excel",
+        "Document Formatting",
+        "Presentation Design",
+        "Spreadsheet Management"
+      ],
+      "proficiency": 86,
+      "icon": "🛠️"
     },
     {
       "id": "skill-3",
       "category": "Design Tools",
       "items": [
-        "Figma & FigJam",
-        "Wireframing & Prototyping",
-        "Design Tokens",
-        "Typography & Hierarchy",
-        "Color Theory & Contrast"
+        "Figma",
+        "Canva",
+        "Adobe"
       ],
-      "proficiency": 88
-    },
-    {
-      "id": "skill-4",
-      "category": "Tools & Interaction",
-      "items": [
-        "Git & GitHub",
-        "Chrome DevTools",
-        "Performance Audits",
-        "WordPress Development",
-        "Micro-Interactions"
-      ],
-      "proficiency": 90
+      "proficiency": 83,
+      "icon": "🎨"
     }
   ],
   "projects": [
     {
       "id": "proj-1",
-      "title": "Aura Design System",
+      "title": "Yaschi",
       "category": "Design Systems",
-      "summary": "An enterprise-grade, accessible design system and component showcase with dark/light theming tokens, live documentation, and keyboard navigation.",
-      "description": "Aura was developed to bridge the divide between design tokens in Figma and zero-runtime CSS properties in code. It contains over 40 accessible components tested to WCAG 2.1 AA specifications with comprehensive interactive documentation.",
-      "image": "/assets/project-1.svg",
+      "summary": "Yaschi is a creative web developer and designer specializing in modern websites, UI/UX design, graphic design, and professional digital solutions.",
+      "description": "# Yaschi – Creative Digital Portfolio & Services\n\nYaschi is a creative digital identity built around modern web development, innovative design, and user-focused digital experiences. The project represents a combination of creativity and technology, showcasing skills in front-end development, UI/UX design, graphic design, and digital solutions.\n\n### Project Overview\n\nThe goal of Yaschi is to create a professional digital presence that highlights creative capabilities, technical expertise, and a passion for building visually appealing and functional digital products.\n\n### Design & Development\n\nThe project focuses on a modern, minimal, and responsive design approach, combining clean layouts, thoughtful typography, smooth interactions, and intuitive navigation.\n\nThe visual identity emphasizes simplicity and elegance while maintaining a distinctive creative personality.\n\n### Key Features\n\n* Modern and responsive website design.\n* Clean and interactive user interface.\n* User-friendly navigation and layouts.\n* Creative graphic design and visual assets.\n* Professional presentation of skills and services.\n* Focus on accessibility and usability.\n\n### Technologies & Skills\n\nHTML, CSS, JavaScript, UI/UX Design, Responsive Web Design, Graphic Design, and Front-End Development.\n\n### Project Vision\n\nYaschi aims to bridge the gap between creativity and technology by transforming ideas into meaningful digital experiences. It reflects a commitment to continuous learning, innovation, and delivering quality work.",
+      "image": "https://i.ibb.co/PvZT0wyK/preview.png",
       "gallery": [
         "/assets/project-1.svg"
       ],
       "tags": [
-        "Design System",
-        "CSS Architecture",
-        "Figma Tokens"
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Responsive Design",
+        "Front-End Development",
+        "UI/UX Design",
+        "Figma",
+        "Web Design",
+        "VS Code"
       ],
       "liveUrl": "https://example.com/aura",
-      "githubUrl": "https://github.com/example/aura",
+      "githubUrl": "https://github.com/yaminii-sahu/YASCHI.com.git",
       "client": "Aura Labs Inc.",
       "role": "Lead System Architect",
-      "year": "2024",
+      "year": "2026",
       "featured": true,
-      "challenges": "Synchronizing Figma design tokens automatically with CSS custom variables without adding build-step bloat.",
-      "solution": "Developed a streamlined token mapping schema and fluid typography clamps that scale seamlessly across device viewports."
+      "challenges": "### 1. Creating a Unique Brand Identity\n\n**Challenge:** Establishing a distinctive visual identity that reflects creativity, professionalism, and technical expertise.\n\n**Solution:** Adopted a clean, modern, and minimal design approach with consistent typography, visual elements, and a cohesive layout.\n\n### 2. Responsive Design\n\n**Challenge:** Ensuring the website looks visually appealing and functions smoothly across desktops, tablets, and mobile devices.\n\n**Solution:** Focused on responsive layouts, flexible components, and mobile-friendly design principles.\n\n### 3. User Experience & Navigation\n\n**Challenge:** Organizing information and services in a way that makes the website easy to explore.\n\n**Solution:** Created a structured layout with intuitive navigation, clear sections, and accessible content.\n\n### 4. Balancing Creativity with Functionality\n\n**Challenge:** Maintaining an attractive visual appearance without compromising usability and performance.\n\n**Solution:** Combined modern UI/UX principles with functional design elements to deliver a balanced digital experience.\n\n### 5. Maintaining Design Consistency\n\n**Challenge:** Keeping the overall design consistent across different pages and sections.\n\n**Solution:** Used a unified design language, consistent spacing, typography, colors, and reusable design components.\n\n### Outcome\n\nYaschi brings together creativity, functionality, and modern design principles to establish a professional digital presence while providing a smooth and engaging user experience.",
+      "solution": "Developed a streamlined token mapping schema and fluid typography clamps that scale seamlessly across device viewports.",
+      "visible": true,
+      "demoUrl": "https://example.com/aura",
+      "projectUrl": "/project?id=proj-1"
     },
     {
       "id": "proj-2",
@@ -369,7 +480,10 @@
       "year": "2024",
       "featured": true,
       "challenges": "Ensuring fluid 60 FPS transitions while rendering responsive geometric elements across low-powered mobile devices.",
-      "solution": "Utilized CSS transform-composited layers and passive IntersectionObserver ticks, eliminating main thread jank entirely."
+      "solution": "Utilized CSS transform-composited layers and passive IntersectionObserver ticks, eliminating main thread jank entirely.",
+      "visible": true,
+      "demoUrl": "https://example.com/studio",
+      "projectUrl": "/project?id=proj-2"
     },
     {
       "id": "proj-3",
@@ -393,71 +507,69 @@
       "year": "2023",
       "featured": true,
       "challenges": "Rendering large datasets and live chart streams smoothly without external heavy visualization libraries.",
-      "solution": "Built custom SVG path interpolation utilities and virtualized tables that render only visible rows."
+      "solution": "Built custom SVG path interpolation utilities and virtualized tables that render only visible rows.",
+      "visible": true,
+      "demoUrl": "https://example.com/pulse",
+      "projectUrl": "/project?id=proj-3"
     }
   ],
-  "messages": [],
   "profile": {
     "name": "Yamini Sahu",
     "initials": "YS",
-    "title": "Front-End Developer & Designer",
+    "title": "B.Tech CSE Student",
     "greeting": "I am Yamini Sahu",
-    "tagline": "Crafting clean, accessible, and high-performance digital experiences with pixel perfection and modern web technologies.",
-    "avatarUrl": "/uploads/yaminisahu.jpeg",
-    "avatarUrlDark": "/uploads/yaminisahu.jpeg",
-    "avatarUrlLight": "/uploads/yaminisahu.jpeg",
-    "resumeUrl": "",
+    "tagline": "CSE student and developer exploring frontend, full-stack development, UI/UX ,Graphic designing and AI to create useful, modern products.",
+    "avatarUrl": "/uploads/yaminisahu-removebg-preview-1790675509145-673215.png",
+    "avatarUrlDark": "/uploads/yaminisahu-removebg-preview-1790675509145-673215.png",
+    "avatarUrlLight": "/uploads/yaminisahu-removebg-preview-1790675500321-828073.png",
+    "resumeUrl": "https://drive.google.com/file/d/1fuSgjlcZ5kSdXb_IhC-eLFno_hgqY7AG/view?usp=sharing",
+    "resumeFileName": "Yamini_Sahu_Resume.pdf",
     "resumeButtonText": "Download Resume",
-    "cvUrl": "",
+    "cvUrl": "https://drive.google.com/file/d/1A8fdxlEqwiD20Y6QT3l-fIFpc7l4HyDT/view?usp=sharing",
+    "cvFileName": "_Yamini_Sahu_CV.pdf",
     "cvButtonText": "Download CV",
     "availableForHire": true,
     "availabilityText": "Available for new projects",
     "socialLinks": {
-      "github": "https://github.com",
-      "linkedin": "https://linkedin.com",
-      "instagram": "https://instagram.com",
+      "github": "https://github.com/yaminii-sahu",
+      "linkedin": "https://www.linkedin.com/in/yaminii-sahu",
+      "instagram": "https://instagram.com/_.yamini.sahu._",
       "email": "yaminisahu1302@gmail.com"
     }
   },
   "about": {
     "heading": "About Me",
-    "subheading": "Passion for clean code, deliberate design, and delightful user experiences.",
-    "bio": "I am Yamini Sahu, a dedicated front-end developer and designer with over 4 years of experience building refined digital experiences. My journey sits at the intersection of aesthetic intuition and rigorous engineering discipline. I obsess over micro-details—from 60fps animations and fluid typographic scales to accessible keyboard flows and lightweight payload sizes. When I'm not writing code, I explore typography and creative tech.",
+    "subheading": "Developer, designer, and problem solver turning ideas into meaningful digital products.",
+    "bio": "I’m a developer and creative problem solver who enjoys turning ideas into modern digital experiences. I work across web development, AI, Flutter apps, dashboards, CMS, UI/UX, and graphic design. I love learning new technologies, solving real-world problems, and transforming simple ideas into functional, engaging, and polished products.",
     "approach": [
       {
         "step": "01",
-        "title": "Discovery & Architecture",
-        "description": "Deep-diving into problem statements, defining user personas, and crafting architectural component systems before writing code."
+        "title": "Discover & Plan",
+        "description": "Understanding the idea, defining the goals, and planning the right solution before development begins. I focus on the problem, target users, required features, and overall project structure to create a clear direction."
       },
       {
         "step": "02",
-        "title": "Engineering & Craft",
-        "description": "Writing semantic, performant, and type-safe front-end code with clean separations of concerns and modular components."
+        "title": "Design & Build",
+        "description": "Turning ideas into clean, functional, and engaging digital experiences through design and development.\n\nI combine UI/UX, frontend, backend, AI, and app development to build products that are responsive, intuitive, and practical."
       },
       {
         "step": "03",
-        "title": "Refinement & Polish",
-        "description": "Benchmarking Core Web Vitals, testing across viewport breakpoints, ensuring AA accessibility, and perfecting micro-delights."
+        "title": "Test & Refine",
+        "description": "Testing, improving, and polishing every part of the product to create a smooth final experience.\n\nI fix issues, improve responsiveness and performance, test across devices, and refine the details before delivery."
       }
     ],
     "timeline": [
       {
-        "year": "2023 — Present",
-        "role": "Senior Frontend Engineer & Designer",
-        "company": "Studio Nova",
-        "description": "Leading design system architecture and high-performance client projects across web and mobile viewports."
+        "year": "2025 — Present",
+        "role": "B.Tech — Computer Science & Engineering",
+        "company": "Shri Shankaracharya Technical Campus",
+        "description": "Pursuing Computer Science Engineering with a focus on software development, web technologies, AI, and emerging technologies."
       },
       {
-        "year": "2021 — 2023",
-        "role": "Frontend Developer",
-        "company": "Apex Interactive",
-        "description": "Engineered responsive web applications and interactive client dashboards with modern CSS and vanilla JavaScript."
-      },
-      {
-        "year": "2019 — 2021",
-        "role": "B.S. in Computer Science & Design",
-        "company": "University of Technology",
-        "description": "Graduated with honors focusing on Human-Computer Interaction, web accessibility, and algorithmic performance."
+        "year": "2025",
+        "role": "Higher Secondary Education — PCM",
+        "company": "Nirmala Rani Vidyalaya",
+        "description": "Completed higher secondary education with Physics, Chemistry, and Mathematics."
       }
     ],
     "stats": [
@@ -473,11 +585,19 @@
       },
       {
         "id": "stat-3",
-        "value": "20+",
+        "value": "25+",
         "label": "Clients Served"
       }
     ],
-    "showStats": true
+    "showStats": false,
+    "badgeText": "Full Biography & Ethos",
+    "showBadge": false,
+    "heroTitle": "A Computer Science Engineer Building Beyond Code.",
+    "approachHeading": "My Approach to Building",
+    "approachSubheading": "From understanding the problem to building, testing, and refining the solution.",
+    "showTimeline": true,
+    "experienceHeading": "Experience & Education",
+    "experienceSubheading": "My academic journey and the foundation behind what I build."
   },
   "pagesSeo": {
     "home": {
@@ -523,7 +643,7 @@
     "skills": true,
     "projects": true,
     "contact": true,
-    "stats": true
+    "stats": false
   },
   "toolsList": [
     "VS Code",
@@ -554,5 +674,26 @@
   "footer": {
     "text": "© Yamini Sahu. All rights reserved.",
     "subtext": "Designed & coded with attention to every pixel and keystroke."
-  }
+  },
+  "whatIDo": {
+    "heading": "What I Do",
+    "subtitle": "From websites and apps to AI-powered solutions, I build ideas into functional products."
+  },
+  "servicesPage": {
+    "heading": "Services & Offerings",
+    "subtitle": "A range of creative and technical services to bring your ideas to life."
+  },
+  "skillsHeading": "Skills & Technologies",
+  "skillsSubtitle": "A blend of development, AI, design, and creative tools shaping my work",
+  "toolsStackHeading": "Development & Design Stack",
+  "toolsStackSubtitle": "The software, build utilities, and platforms I rely on day-to-day to ship production software.",
+  "projectsPage": {
+    "heading": "Selected Works",
+    "subtitle": "Projects that reflect my journey across development, AI, design, and technology."
+  },
+  "homeProjects": {
+    "heading": "Featured Projects",
+    "subtitle": "A curated selection of recent work blending technical engineering with high-touch aesthetic execution."
+  },
+  "messages": []
 }
