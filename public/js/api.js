@@ -43,7 +43,7 @@
     "socialLinks": {
       "github": "https://github.com",
       "linkedin": "https://linkedin.com",
-      "instagram": "https://instagram.com"
+      "instagram": "https://www.instagram.com/yamini.sahuu/"
     },
     "resumeUrl": "https://drive.google.com/file/d/1fuSgjlcZ5kSdXb_IhC-eLFno_hgqY7AG/view?usp=sharing",
     "resumeFileName": "Yamini_Sahu_Resume.pdf",
@@ -596,7 +596,7 @@
     "socialLinks": {
       "github": "https://github.com/yaminii-sahu",
       "linkedin": "https://www.linkedin.com/in/yaminii-sahu",
-      "instagram": "https://instagram.com/_.yamini.sahu._",
+      "instagram": "https://www.instagram.com/yamini.sahuu/",
       "email": "yaminisahu1302@gmail.com"
     }
   },
