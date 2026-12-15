@@ -10,16 +10,36 @@
   // Determine current route path
   function getCurrentPath() {
     let path = window.location.pathname.toLowerCase();
-    // Normalize path
+    // Normalize trailing slash
     if (path.endsWith('/') && path.length > 1) {
       path = path.slice(0, -1);
     }
-    // Handle .html extensions if present
+    // Strip .html extension
     if (path.endsWith('.html')) {
-      path = path.replace('.html', '');
-      if (path === '/index') path = '/';
+      path = path.slice(0, -5);
     }
-    return path || '/';
+    // Match known page suffixes so subpath hosting (e.g. /Portfolio-website/services.html) works
+    const known = ['services', 'about', 'skills', 'projects', 'project', 'contact'];
+    const lastSeg = path.split('/').filter(Boolean).pop() || '';
+    if (known.includes(lastSeg)) {
+      return '/' + lastSeg;
+    }
+    return '/';
+  }
+
+  // Resolve internal page routes to relative .html URLs so multi-page works on GitHub Pages, file://, Vercel, and Express
+  function resolvePageHref(rawPath) {
+    if (!rawPath || typeof rawPath !== 'string') return './index.html';
+    if (rawPath.startsWith('http://') || rawPath.startsWith('https://') || rawPath.startsWith('#') || rawPath.startsWith('mailto:')) {
+      return rawPath;
+    }
+    const [basePart, queryPart] = rawPath.split('?');
+    const clean = (basePart || '/').replace(/\/+$/, '') || '/';
+    const suffix = queryPart ? `?${queryPart}` : '';
+    if (clean === '/' || clean === '/index' || clean === '/index.html') return `./index.html${suffix}`;
+    const lastSeg = clean.split('/').filter(Boolean).pop() || 'index';
+    const pageName = lastSeg.endsWith('.html') ? lastSeg : `${lastSeg}.html`;
+    return `./${pageName}${suffix}`;
   }
 
   // Determine current page key (home, services, about, skills, projects, contact, projectDetail)
@@ -182,7 +202,7 @@
       const isActive = currentPath === item.path || (item.path !== '/' && currentPath.startsWith(item.path));
       return `
         <li>
-          <a href="${item.path}" class="nav-link ${isActive ? 'active' : ''}">${escapeHtml(item.label)}</a>
+          <a href="${resolvePageHref(item.path)}" class="nav-link ${isActive ? 'active' : ''}">${escapeHtml(item.label)}</a>
         </li>
       `;
     }).join('');
@@ -191,7 +211,7 @@
       <header class="site-header" id="site-header">
         <div class="container navbar">
           <!-- Monogram Logo Mark (HTML/CSS, Sharp at every resolution) -->
-          <a href="/" class="site-logo-link" id="nav-logo-link" aria-label="Yamini Sahu - Home">
+          <a href="./index.html" class="site-logo-link" id="nav-logo-link" aria-label="Yamini Sahu - Home">
             ${renderLogoMark(logoConfig)}
           </a>
 
@@ -209,7 +229,7 @@
               <!-- Dynamically populated by ThemeEngine -->
             </button>
 
-            <a href="/contact" class="btn-outline ${currentPath === '/contact' ? 'active' : ''}" id="nav-contact-btn">
+            <a href="./contact.html" class="btn-outline ${currentPath === '/contact' ? 'active' : ''}" id="nav-contact-btn">
               Let's Talk
             </a>
 
@@ -226,19 +246,19 @@
       <div class="mobile-overlay-backdrop" id="mobile-backdrop"></div>
       <aside class="mobile-nav-drawer" id="mobile-drawer" aria-label="Mobile Navigation Drawer">
         <div style="display: flex; align-items: center; margin-bottom: 24px;">
-          <a href="/" class="site-logo-link" aria-label="Yamini Sahu - Home">
+          <a href="./index.html" class="site-logo-link" aria-label="Yamini Sahu - Home">
             ${renderLogoMark(logoConfig)}
           </a>
         </div>
         <ul class="mobile-nav-links">
           ${visibleNavItems.map(item => {
             const isActive = currentPath === item.path || (item.path !== '/' && currentPath.startsWith(item.path));
-            return `<li><a href="${item.path}" class="mobile-nav-link ${isActive ? 'active' : ''}">${escapeHtml(item.label)}</a></li>`;
+            return `<li><a href="${resolvePageHref(item.path)}" class="mobile-nav-link ${isActive ? 'active' : ''}">${escapeHtml(item.label)}</a></li>`;
           }).join('')}
-          <li><a href="/contact" class="mobile-nav-link ${currentPath === '/contact' ? 'active' : ''}">Contact</a></li>
+          <li><a href="./contact.html" class="mobile-nav-link ${currentPath === '/contact' ? 'active' : ''}">Contact</a></li>
         </ul>
         <div style="margin-top: auto; padding-top: 24px;">
-          <a href="/contact" class="btn-outline" style="width: 100%; text-align: center;">Let's Talk</a>
+          <a href="./contact.html" class="btn-outline" style="width: 100%; text-align: center;">Let's Talk</a>
         </div>
       </aside>
     `;
@@ -268,17 +288,17 @@
       <footer class="site-footer">
         <div class="container footer-content">
           <!-- Monogram Logo Mark in Footer -->
-          <a href="/" class="site-logo-link" aria-label="Yamini Sahu - Home">
+          <a href="./index.html" class="site-logo-link" aria-label="Yamini Sahu - Home">
             ${renderLogoMark(logoConfig, 'footer-logo-mark')}
           </a>
 
           <div class="footer-nav">
-            <a href="/">Home</a>
-            <a href="/services">Services</a>
-            <a href="/about">About</a>
-            <a href="/skills">Skills</a>
-            <a href="/projects">Projects</a>
-            <a href="/contact">Contact</a>
+            <a href="./index.html">Home</a>
+            <a href="./services.html">Services</a>
+            <a href="./about.html">About</a>
+            <a href="./skills.html">Skills</a>
+            <a href="./projects.html">Projects</a>
+            <a href="./contact.html">Contact</a>
           </div>
           <p class="footer-copy" id="footer-text" data-cms-path="footer.text">${escapeHtml(copyText)}</p>
           <p class="footer-sub" id="footer-subtext" data-cms-path="footer.subtext">${escapeHtml(subText)}</p>

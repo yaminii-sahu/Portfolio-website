@@ -211,7 +211,7 @@
         <div class="project-body">
           <div class="project-category-tag">${escapeHtml(categoryText)}</div>
           <h3 class="project-title">
-            <a href="/project?id=${escapeHtml(projId)}">${escapeHtml(proj.title)}</a>
+            <a href="./project.html?id=${escapeHtml(projId)}">${escapeHtml(proj.title)}</a>
           </h3>
           <p class="project-desc">${escapeHtml(descText)}</p>
 
@@ -219,7 +219,7 @@
 
           <div class="project-footer">
             <div class="project-action-group">
-              <a href="/project?id=${escapeHtml(projId)}" class="project-btn-pill primary">
+              <a href="./project.html?id=${escapeHtml(projId)}" class="project-btn-pill primary">
                 Case Study <span class="arrow-icon">&rarr;</span>
               </a>
               ${liveLink ? `
@@ -415,7 +415,7 @@
       }
 
       const caseBtn = document.getElementById('qv-case-link');
-      caseBtn.href = `/project?id=${proj.id}`;
+      caseBtn.href = `./project.html?id=${proj.id}`;
 
       const ghBtn = document.getElementById('qv-github-link');
       if (proj.githubUrl) {
@@ -1153,7 +1153,7 @@
         <div style="text-align: center; padding: 60px 0;">
           <h2 class="section-title">Project Not Found</h2>
           <p class="section-subtitle">The requested project could not be located.</p>
-          <a href="/projects" class="btn-primary" style="margin-top: 20px;">Browse All Projects</a>
+          <a href="./projects.html" class="btn-primary" style="margin-top: 20px;">Browse All Projects</a>
         </div>
       `;
       return;
