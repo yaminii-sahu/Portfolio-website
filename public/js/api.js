@@ -444,10 +444,10 @@
       "title": "Yaschi",
       "category": "Design Systems",
       "summary": "Yaschi is a creative web developer and designer specializing in modern websites, UI/UX design, graphic design, and professional digital solutions.",
-      "description": "# Yaschi – Creative Digital Portfolio & Services\n\nYaschi is a creative digital identity built around modern web development, innovative design, and user-focused digital experiences.",
+      "description": "# Yaschi – Creative Digital Portfolio & Services\n\nYaschi is a creative digital identity built around modern web development, innovative design, and user-focused digital experiences. The project represents a combination of creativity and technology, showcasing skills in front-end development, UI/UX design, graphic design, and digital solutions.\n\n### Project Overview\n\nThe goal of Yaschi is to create a professional digital presence that highlights creative capabilities, technical expertise, and a passion for building visually appealing and functional digital products.\n\n### Design & Development\n\nThe project focuses on a modern, minimal, and responsive design approach, combining clean layouts, thoughtful typography, smooth interactions, and intuitive navigation.\n\nThe visual identity emphasizes simplicity and elegance while maintaining a distinctive creative personality.\n\n### Key Features\n\n* Modern and responsive website design.\n* Clean and interactive user interface.\n* User-friendly navigation and layouts.\n* Creative graphic design and visual assets.\n* Professional presentation of skills and services.\n* Focus on accessibility and usability.\n\n### Technologies & Skills\n\nHTML, CSS, JavaScript, UI/UX Design, Responsive Web Design, Graphic Design, and Front-End Development.\n\n### Project Vision\n\nYaschi aims to bridge the gap between creativity and technology by transforming ideas into meaningful digital experiences. It reflects a commitment to continuous learning, innovation, and delivering quality work.",
       "image": "https://i.ibb.co/PvZT0wyK/preview.png",
       "gallery": [
-        "/assets/project-1.svg"
+        "./assets/project-1.svg"
       ],
       "tags": [
         "HTML5",
@@ -456,77 +456,124 @@
         "Responsive Design",
         "Front-End Development",
         "UI/UX Design",
-        "Figma"
+        "Figma",
+        "Web Design",
+        "VS Code"
       ],
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-11-29T07:02:50Z",
+      "created_at": "2026-10-02T15:14:26Z",
+      "html_url": "https://github.com/yaminii-sahu/YASCHI.com.git",
+      "githubUrl": "https://github.com/yaminii-sahu/YASCHI.com.git",
+      "homepage": "https://yaschi-com.vercel.app",
       "liveUrl": "https://yaschi-com.vercel.app",
       "demoUrl": "https://yaschi-com.vercel.app",
-      "homepage": "https://yaschi-com.vercel.app",
-      "githubUrl": "https://github.com/yaminii-sahu/YASCHI.com.git",
-      "client": "Yaschi Portfolio & Services",
-      "role": "Lead Front-End Designer & Developer",
-      "year": "2026",
-      "featured": true,
       "visible": true,
+      "featured": true,
       "isGithub": true,
-      "projectUrl": "/project?id=yaschi-com"
+      "hasLiveDemo": true,
+      "pinned": true,
+      "order": 999,
+      "isCustomized": true,
+      "projectUrl": "./project.html?id=yaschi-com"
     },
     {
-      "id": "proj-2",
+      "id": "vidyatri",
+      "repoName": "VidyaTri",
+      "title": "VidyaTri",
+      "category": "Web Apps",
+      "summary": "VidyaTri — a Flutter/Dart-based, offline-first, gamified educational app",
+      "description": "VidyaTri — a Flutter/Dart-based, offline-first, gamified educational app",
+      "image": "./assets/vidyatri-preview.png",
+      "gallery": [
+        "https://s0.wp.com/mshots/v1/https%3A%2F%2Fvidyatri.vercel.app?w=900&h=560"
+      ],
+      "tags": [
+        "JavaScript"
+      ],
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-11-29T16:17:35Z",
+      "created_at": "2026-11-29T12:35:27Z",
+      "html_url": "https://github.com/yaminii-sahu/VidyaTri",
+      "githubUrl": "https://github.com/yaminii-sahu/VidyaTri",
+      "homepage": "https://vidyatri.vercel.app",
+      "liveUrl": "https://vidyatri.vercel.app",
+      "demoUrl": "https://vidyatri.vercel.app",
+      "visible": true,
+      "featured": false,
+      "isGithub": true,
+      "projectUrl": "./project.html?id=vidyatri"
+    },
+    {
+      "id": "likhai",
+      "repoName": "LikhAI",
+      "title": "LikhAI",
+      "category": "Mobile Apps",
+      "summary": "LIKH AI - Your handwriting. Digitized. AI-powered handwriting digitization app built with Flutter & FastAPI.",
+      "description": "LIKH AI - Your handwriting. Digitized. AI-powered handwriting digitization app built with Flutter & FastAPI.",
+      "image": "./assets/likhai-preview.png",
+      "gallery": [
+        "./assets/likhai-preview.svg"
+      ],
+      "tags": [
+        "Dart"
+      ],
+      "language": "Dart",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-11-29T12:23:45Z",
+      "created_at": "2026-10-02T17:07:26Z",
+      "html_url": "https://github.com/yaminii-sahu/LikhAI",
+      "githubUrl": "https://github.com/yaminii-sahu/LikhAI",
+      "homepage": "https://likhai-one.vercel.app/",
+      "liveUrl": "https://likhai-one.vercel.app/",
+      "demoUrl": "https://likhai-one.vercel.app/",
+      "visible": true,
+      "featured": false,
+      "isGithub": true,
+      "hasLiveDemo": true,
+      "pinned": false,
+      "order": 999,
+      "isCustomized": true,
+      "projectUrl": "./project.html?id=likhai"
+    },
+    {
+      "id": "kishanverify",
       "repoName": "KishanVerify",
       "title": "KishanVerify",
       "category": "Web Apps",
-      "summary": "KisanVerify is a farmer-centric platform that helps farmers verify agricultural loans, MSP payments, crop insurance, and government scheme eligibility.",
-      "description": "KisanVerify is a farmer-centric platform that helps farmers verify agricultural loans, MSP payments, crop insurance, and government scheme eligibility.",
-      "image": "https://raw.githubusercontent.com/yaminii-sahu/KishanVerify/main/docs/KisanVerify%20Agricultural%20Dashboard%20Mockup-1.png",
+      "summary": "KisanVerify is a farmer-centric platform that helps farmers verify agricultural loans, MSP payments, crop insurance, and government scheme eligibil...",
+      "description": "KisanVerify is a farmer-centric platform that helps farmers verify agricultural loans, MSP payments, crop insurance, and government scheme eligibility. It provides financial transparency through discrepancy detection, AI-powered policy explanations, multilingual voice assistance, and easy-to-understand reports.",
+      "image": "./assets/kishanverify-preview.png",
       "gallery": [
         "https://raw.githubusercontent.com/yaminii-sahu/KishanVerify/main/docs/KisanVerify%20Agricultural%20Dashboard%20Mockup-1.png",
         "https://raw.githubusercontent.com/yaminii-sahu/KishanVerify/main/docs/KisanVerify%20Agricultural%20App%20Screens.png"
       ],
       "tags": [
-        "TypeScript",
-        "React",
-        "Node.js",
-        "FastAPI"
+        "TypeScript"
       ],
+      "language": "TypeScript",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "updated_at": "2026-11-29T11:07:40Z",
+      "created_at": "2026-11-22T17:09:14Z",
+      "html_url": "https://github.com/yaminii-sahu/KishanVerify",
+      "githubUrl": "https://github.com/yaminii-sahu/KishanVerify",
       "homepage": "https://kishanverify.onrender.com",
       "liveUrl": "https://kishanverify.onrender.com",
       "demoUrl": "https://kishanverify.onrender.com",
-      "githubUrl": "https://github.com/yaminii-sahu/KishanVerify",
-      "client": "Agricultural Financial Transparency",
-      "role": "Full-Stack Developer & Designer",
-      "year": "2026",
-      "featured": false,
       "visible": true,
-      "projectUrl": "/project?id=proj-2"
-    },
-    {
-      "id": "proj-3",
-      "repoName": "LikhAI",
-      "title": "LikhAI",
-      "category": "Mobile Apps",
-      "summary": "AI-powered handwriting digitization mobile application that converts handwritten notes into clean, editable digital text and formatted PDFs.",
-      "description": "LIKH AI bridges the physical-digital divide by combining high-precision computer vision preprocessing, state-of-the-art PaddleOCR handwriting recognition, and intelligent Gemini AI post-processing.",
-      "image": "./assets/likhai-preview.svg",
-      "gallery": [
-        "./assets/likhai-preview.svg"
-      ],
-      "tags": [
-        "Flutter",
-        "Dart",
-        "FastAPI",
-        "PaddleOCR"
-      ],
-      "homepage": "https://likhai-one.vercel.app/",
-      "liveUrl": "https://likhai-one.vercel.app/",
-      "demoUrl": "https://likhai-one.vercel.app/",
+      "featured": false,
+      "isGithub": true,
       "hasLiveDemo": true,
-      "githubUrl": "https://github.com/yaminii-sahu/LikhAI",
-      "client": "AI EdTech & Document Digitization",
-      "role": "Mobile & AI Engineer",
-      "year": "2026",
-      "featured": false,
-      "visible": true,
-      "projectUrl": "/project?id=proj-3"
+      "pinned": false,
+      "order": 999,
+      "isCustomized": true,
+      "projectUrl": "./project.html?id=kishanverify"
     }
   ],
   "profile": {
@@ -874,9 +921,52 @@
       }
       return { success: false, projects: [] };
     } catch (err) {
-      console.warn('[API] Could not fetch /api/projects, falling back to cached content data:', err.message);
+      console.warn('[API] Could not fetch /api/projects, falling back to static & public GitHub sync:', err.message);
       const content = await getContent();
-      return { success: true, projects: content.projects || [], offline: true };
+      const baseProjects = Array.isArray(content.projects) ? [...content.projects] : [];
+      try {
+        const ghRes = await fetch('https://api.github.com/users/yaminii-sahu/repos?per_page=100&sort=updated');
+        if (ghRes.ok) {
+          const repos = await ghRes.json();
+          if (Array.isArray(repos)) {
+            const knownRepos = new Set(baseProjects.map(p => (p.repoName || p.title || '').toLowerCase()));
+            for (const repo of repos) {
+              if (!repo || repo.fork || repo.archived) continue;
+              const nameLower = (repo.name || '').toLowerCase();
+              if (nameLower === 'portfolio-website' || nameLower === 'yaminii-sahu') continue;
+              if (knownRepos.has(nameLower) || knownRepos.has(nameLower.replace(/\.com$/i, ''))) continue;
+              baseProjects.push({
+                id: nameLower.replace(/[^a-z0-9]+/g, '-'),
+                repoName: repo.name,
+                title: repo.name,
+                category: repo.language ? `${repo.language} Apps` : 'Web Apps',
+                summary: repo.description || 'No description yet, add one in your GitHub repo or CMS.',
+                description: repo.description || 'No description yet, add one in your GitHub repo or CMS.',
+                image: `https://opengraph.githubassets.com/1/yaminii-sahu/${repo.name}`,
+                gallery: [`https://opengraph.githubassets.com/1/yaminii-sahu/${repo.name}`],
+                tags: (Array.isArray(repo.topics) && repo.topics.length) ? repo.topics : (repo.language ? [repo.language] : ['GitHub']),
+                language: repo.language || '',
+                stargazers_count: repo.stargazers_count || 0,
+                updated_at: repo.updated_at,
+                html_url: repo.html_url,
+                githubUrl: repo.html_url,
+                homepage: repo.homepage || '',
+                liveUrl: repo.homepage || '',
+                demoUrl: repo.homepage || '',
+                hasLiveDemo: Boolean(repo.homepage),
+                visible: true,
+                featured: false,
+                isGithub: true,
+                projectUrl: `./project.html?id=${nameLower.replace(/[^a-z0-9]+/g, '-')}`
+              });
+            }
+          }
+        }
+      } catch (_) {}
+      if (window.portfolioData) {
+        window.portfolioData.projects = baseProjects;
+      }
+      return { success: true, projects: baseProjects, offline: true };
     }
   }
 
