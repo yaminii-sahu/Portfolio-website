@@ -457,11 +457,22 @@
 
     if (!chosenSrc) return;
 
-    const heroAvatar = document.getElementById('hero-avatar');
-    if (heroAvatar) heroAvatar.src = chosenSrc;
+    const applyAvatar = (imgEl) => {
+      if (!imgEl) return;
+      imgEl.onerror = () => {
+        if (!imgEl.dataset.fallbackTried) {
+          imgEl.dataset.fallbackTried = '1';
+          imgEl.src = './assets/profile-photo.png';
+        } else {
+          imgEl.onerror = null;
+          imgEl.src = './assets/avatar-placeholder.svg';
+        }
+      };
+      imgEl.src = chosenSrc;
+    };
 
-    const aboutAvatar = document.getElementById('about-avatar');
-    if (aboutAvatar) aboutAvatar.src = chosenSrc;
+    applyAvatar(document.getElementById('hero-avatar'));
+    applyAvatar(document.getElementById('about-avatar'));
   }
   window.updateThemeAvatars = updateThemeAvatars;
 

@@ -497,9 +497,9 @@
       "category": "Mobile Apps",
       "summary": "AI-powered handwriting digitization mobile application that converts messy handwritten notes into clean, editable digital text and formatted PDFs.",
       "description": "LIKH AI bridges the physical-digital divide by combining high-precision computer vision preprocessing, state-of-the-art PaddleOCR handwriting recognition, and intelligent Gemini AI post-processing for contextual corrections.",
-      "image": "/assets/likhai-preview.svg",
+      "image": "./assets/likhai-preview.svg",
       "gallery": [
-        "/assets/likhai-preview.svg"
+        "./assets/likhai-preview.svg"
       ],
       "tags": [
         "Flutter",
@@ -530,9 +530,9 @@
     "title": "B.Tech CSE Student",
     "greeting": "I am Yamini Sahu",
     "tagline": "CSE student and developer exploring frontend, full-stack development, UI/UX ,Graphic designing and AI to create useful, modern products.",
-    "avatarUrl": "/uploads/yaminisahu-removebg-preview-1790675509145-673215.png",
-    "avatarUrlDark": "/uploads/yaminisahu-removebg-preview-1790675509145-673215.png",
-    "avatarUrlLight": "/uploads/yaminisahu-removebg-preview-1790675500321-828073.png",
+    "avatarUrl": "./assets/profile-photo.png",
+    "avatarUrlDark": "./assets/profile-photo.png",
+    "avatarUrlLight": "./assets/profile-photo.png",
     "resumeUrl": "https://drive.google.com/file/d/1fuSgjlcZ5kSdXb_IhC-eLFno_hgqY7AG/view?usp=sharing",
     "resumeFileName": "Yamini_Sahu_Resume.pdf",
     "resumeButtonText": "Download Resume",
