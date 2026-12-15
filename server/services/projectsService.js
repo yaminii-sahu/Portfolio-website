@@ -252,49 +252,11 @@ function loadFallbackProjects() {
 async function fetchGithubRepos() {
   const apiPath = `/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`;
   try {
-    const userRepos = await requestGithub(apiPath);
-    if (!Array.isArray(userRepos)) {
-      throw new Error('GitHub API did not return an array');
+    const repos = await requestGithub(apiPath);
+    if (Array.isArray(repos)) {
+      return { repos, source: 'github', error: null };
     }
-
-    const repoMap = new Map();
-    for (const r of userRepos) {
-      if (r && r.full_name) repoMap.set(r.full_name.toLowerCase(), r);
-    }
-
-    // Also include public organization & collaborator repositories
-    try {
-      const token = (process.env.GITHUB_TOKEN || '').trim();
-      if (token) {
-        const authPublicRepos = await requestGithub('/user/repos?per_page=100&sort=updated&visibility=public&affiliation=owner,collaborator,organization_member');
-        if (Array.isArray(authPublicRepos)) {
-          for (const r of authPublicRepos) {
-            if (r && !r.private && r.full_name && !repoMap.has(r.full_name.toLowerCase())) {
-              repoMap.set(r.full_name.toLowerCase(), r);
-            }
-          }
-        }
-      } else {
-        const orgs = await requestGithub(`/users/${GITHUB_USERNAME}/orgs`);
-        if (Array.isArray(orgs)) {
-          for (const org of orgs) {
-            if (!org || !org.login) continue;
-            const orgRepos = await requestGithub(`/orgs/${encodeURIComponent(org.login)}/repos?per_page=100&sort=updated`);
-            if (Array.isArray(orgRepos)) {
-              for (const r of orgRepos) {
-                if (r && !r.private && r.full_name && !repoMap.has(r.full_name.toLowerCase())) {
-                  repoMap.set(r.full_name.toLowerCase(), r);
-                }
-              }
-            }
-          }
-        }
-      }
-    } catch (_) {
-      // Non-fatal: still return personal public repos
-    }
-
-    return { repos: Array.from(repoMap.values()), source: 'github', error: null };
+    throw new Error('GitHub API did not return an array');
   } catch (err) {
     console.warn(`[GitHub Projects Sync] Warning: ${err.message}. Serving cached/fallback data.`);
     return { repos: null, source: 'fallback', error: err };
