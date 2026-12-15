@@ -802,16 +802,21 @@
       } catch (e) {}
     }
 
-    // 3. Fallback to localStorage offline copy if available
+    // 3. Fallback to localStorage offline copy only if it matches current static version
+    const STATIC_CACHE_VERSION = '2026-12-16-v2';
     try {
+      const storedVer = localStorage.getItem('portfolio_offline_version');
       const stored = localStorage.getItem('portfolio_offline_data');
-      if (stored) {
+      if (stored && storedVer === STATIC_CACHE_VERSION) {
         const parsed = JSON.parse(stored);
         cachedContent = parsed;
         window.portfolioData = parsed;
         applyDynamicAccents();
         return parsed;
+      } else if (stored) {
+        localStorage.removeItem('portfolio_offline_data');
       }
+      localStorage.setItem('portfolio_offline_version', STATIC_CACHE_VERSION);
     } catch (e) {}
 
     // 4. Default embedded fallback
