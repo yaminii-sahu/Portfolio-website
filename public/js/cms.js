@@ -1591,6 +1591,10 @@
             <input type="url" class="cms-input" data-drawer-sync="profile.socialLinks.instagram" value="${escapeVal(cmsDraft.profile?.socialLinks?.instagram || cmsDraft.siteSettings?.socialLinks?.instagram)}">
           </div>
           <div class="cms-input-group">
+            <label class="form-label">X (formerly Twitter) Profile URL</label>
+            <input type="url" class="cms-input" data-drawer-sync="profile.socialLinks.x" value="${escapeVal(cmsDraft.profile?.socialLinks?.x || cmsDraft.profile?.socialLinks?.twitter || 'https://x.com/YaminiiSahu')}">
+          </div>
+          <div class="cms-input-group">
             <label class="form-label">Direct Contact Email</label>
             <input type="email" class="cms-input" data-drawer-sync="profile.socialLinks.email" value="${escapeVal(cmsDraft.profile?.socialLinks?.email || cmsDraft.contact?.email)}">
           </div>
