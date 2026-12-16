@@ -201,7 +201,18 @@
             body: JSON.stringify({ password })
           });
 
-          const data = await res.json();
+          const rawText = await res.text();
+          let data = {};
+          try {
+            data = JSON.parse(rawText);
+          } catch (_) {
+            if (errorEl) {
+              errorEl.textContent = res.status === 404
+                ? 'Backend API (/api/login) not found on this host (404). Ensure the server/API is deployed.'
+                : `Unexpected server response (${res.status}).`;
+            }
+            return;
+          }
 
           if (res.ok && data.success) {
             if (data.token) {
@@ -221,8 +232,10 @@
           if (errorEl) {
             if (window.location.protocol === 'file:') {
               errorEl.innerHTML = 'Cannot connect from file:// protocol. Please open <a href="http://localhost:3000" target="_blank" style="color:var(--accent,#6366f1);text-decoration:underline;font-weight:600;">http://localhost:3000</a> in your browser.';
-            } else {
+            } else if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
               errorEl.textContent = 'Connection error. Ensure server is running on port 3000.';
+            } else {
+              errorEl.textContent = 'Connection error reaching /api/login on this host.';
             }
           }
         } finally {
