@@ -2172,32 +2172,35 @@ main {
 /* Tablets Portrait & Large Mobile (<= 768px) */
 @media (max-width: 768px) {
   .site-header {
-    height: auto;
-    min-height: 72px;
-    padding: 10px 0 12px;
+    height: 70px;
+    padding: 0;
   }
 
   .navbar {
-    flex-wrap: wrap;
-    row-gap: 10px;
+    flex-wrap: nowrap;
   }
 
   main {
-    padding-top: 132px;
+    padding-top: 80px;
   }
 
-  /* Show floating pill navigation on mobile (centered full-width row) */
+  /* Floating pill navigation docked near the bottom / footer on mobile */
   .nav-pill-wrapper {
     display: flex;
     justify-content: center;
-    order: 3;
-    flex: 1 0 100%;
-    max-width: 100%;
-    padding: 4px 6px;
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 950;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    padding: 5px 8px;
     overflow-x: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
     -webkit-overflow-scrolling: touch;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
   }
 
   .nav-pill-wrapper::-webkit-scrollbar {
@@ -2210,13 +2213,13 @@ main {
   }
 
   .nav-link {
-    padding: 6px 11px;
-    font-size: 0.8rem;
+    padding: 7px 11px;
+    font-size: 0.78rem;
     white-space: nowrap;
   }
 
   .nav-link.active::after {
-    bottom: 1px;
+    bottom: 2px;
     width: 16px;
   }
 
@@ -2227,6 +2230,14 @@ main {
 
   .hamburger {
     display: none;
+  }
+
+  .site-footer {
+    padding-bottom: 92px;
+  }
+
+  .back-to-top-btn {
+    bottom: 76px;
   }
 
   /* Accessible touch targets (minimum 44x44px) */
@@ -2294,18 +2305,23 @@ main {
 /* Small Screens & Mobile (<= 480px) */
 @media (max-width: 480px) {
   .site-header {
-    height: auto;
-    min-height: 66px;
-    padding: 8px 0 10px;
+    height: 64px;
+    padding: 0;
   }
 
   main {
-    padding-top: 124px;
+    padding-top: 74px;
+  }
+
+  .nav-pill-wrapper {
+    bottom: 12px;
+    max-width: calc(100vw - 16px);
+    padding: 4px 6px;
   }
 
   .nav-link {
-    padding: 6px 9px;
-    font-size: 0.76rem;
+    padding: 6px 8px;
+    font-size: 0.74rem;
   }
 
   .navbar {
